@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 6: Pending · The Last Login</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="../index.html">All stories</a>
+    <a href="index.html">Contents</a>
+    <a href="prologue.html" class="active">Read</a>
+    <a href="case-file.html">Case File</a>
+    <a href="characters.html">Characters</a>
+  </nav>
+</header>
+
+<article class="reader">
+  <div class="kicker">The Last Login · Chapter 6</div>
+  <h1>Pending</h1>
+  <p class="epigraph">One impossible record is a mystery. Four hundred is a system.</p>
+  <div class="dayline">DAY 2 · MONDAY, 29 JUNE 2026 · EVENING</div>
+
+  <div class="prose">
+    <p>Maya's flat in Indiranagar was on the third floor of a building that had been new in the nineties and had given up trying since.</p>
+    <p>The lift was out of order. A handwritten sign taped to the door said so in English, Kannada and an angry red arrow pointing at the stairs. Inside, the flat was small and full: books on every wall, books on the floor in leaning stacks, a bicycle in the hallway with a library book in its basket. The balcony looked onto a neem tree and a neighbour's satellite dish.</p>
+    <p>"Sit anywhere," she said. "Move whatever's in the way."</p>
+    <p>Arjun moved a stack of paperbacks off a chair and sat.</p>
+    <p>They hadn't gone home, not really. Arjun had called Nisha from the car park and told her that a colleague had collapsed, that he was fine, that he would be late. She had asked who. He had told her. She had been quiet for a moment and then said, <em>Come home when you can. I'll keep dinner.</em> She hadn't asked anything else. He loved her for that and felt guilty about it in the same breath.</p>
+    <p>Rajiv's wife had texted the team group at four. <em>He's stable. In the ICU. They've put in a stent. Doctors say the next 48 hours matter. Thank you to whoever did CPR. Please pray.</em> There had been a long string of folded-hands emojis in reply. Maya had read it standing in the car park and then sat down on the kerb for a while without saying anything.</p>
+    <p>Now she put two cups of tea on the floor between them, sat cross-legged on a cushion and opened her laptop.</p>
+    <p>"Right," she said. "No more waiting for it to show us things. We go and look."</p>
+    <p class="beat">The audit system held everything Asterion had ever done.</p>
+    <p>Every login, every access request, every file opened or deleted, every configuration change, every meeting created by every assistant on behalf of every director. Billions of records across six years, stored in an archive designed so that nothing could ever be removed.</p>
+    <p>Arjun had helped design it. He knew its shape the way you know the shape of a house you grew up in.</p>
+    <p>"Every record has metadata fields nobody looks at," he said. "Most of them are useless. Ingest time, shard number, schema version. <em>Replication Status</em> is one of them. It's supposed to be blank for normal events, because normal events don't replicate. They just get written."</p>
+    <p>"So we search for every record where Replication Status isn't blank."</p>
+    <p>"Yes."</p>
+    <p>Maya typed. The query ran. A small spinning circle appeared and stayed there for a long time. The archive was large, and they were asking it a question nobody had ever asked.</p>
+    <p>While they waited, Arjun took out his notebook and turned to a new page.</p>
+    <p><em>Facts, Day 2.</em></p>
+    <p><em>5. The meeting invite was sent at 09:45:12, exactly as logged. Record changed Pending → Complete.</em></p>
+    <p><em>6. Login at 10:14:32 did NOT happen. I was in Godavari, no laptop. Record still Pending.</em></p>
+    <p><em>7. Rajiv collapsed at 10:30. Meeting record changed Pending → Complete.</em></p>
+    <p><em>8. Vikram saw us stand up before Rajiv fell.</em></p>
+    <p>He looked at number eight for a while. Then he underlined it.</p>
+    <p>The query finished.</p>
+    <p>Maya turned the laptop towards him without speaking.</p>
+    <div class="log"><span class="k">Results:</span> 412 records<br><span class="k">Earliest:</span> 14 March 2023<br><span class="k">Latest:</span> 29 June 2026</div>
+    <p>Four hundred and twelve.</p>
+    <p>"Three years," Maya said. "Arjun, this has been happening for three <em>years</em>."</p>
+    <p>He pulled the laptop closer and began to scroll.</p>
+    <p>Most of the records were dull. That was the first shock. Not impossible, not dramatic, just ordinary. A badge swipe at the Whitefield office. A conference room booking. A deployment to a test environment. A user resetting their password. A build pipeline failing at 2:14 in the afternoon. The kind of events that happened a million times a day at Asterion and meant nothing to anyone.</p>
+    <p>Except that every one of these records had arrived in the audit log <em>before</em> the event it described.</p>
+    <p>Sometimes an hour before. Sometimes a day. Sometimes, rarely, three or four days. Each one had sat there, quietly Pending, until reality caught up with it. Then it changed to Complete.</p>
+    <p>Not all of them. Arjun sorted by status.</p>
+    <div class="log"><span class="k"><span class="done">Complete</span>:</span> 371<br><span class="k"><span class="pending">Withdrawn</span>:</span> 40<br><span class="k"><span class="pending">Pending</span>:</span> 1</div>
+    <p>"Withdrawn," Maya said. "What's withdrawn?"</p>
+    <p>He opened one. A meeting, eighteen months ago, between two managers in the Hyderabad office. The record had appeared two days in advance, Pending. On the day itself, its status had changed.</p>
+    <div class="log"><span class="k">Replication Status:</span> <span class="pending">Withdrawn</span></div>
+    <p>"Did the meeting happen?" Maya asked.</p>
+    <p>Arjun searched the real calendar data. The meeting had been cancelled the morning before. One of the managers had been ill.</p>
+    <p>He opened another Withdrawn record. A login predicted for a developer in Pune. The developer had been on leave that week; their manager had approved it at the last minute. The login had never happened.</p>
+    <p>Another. A server restart that never came, because an engineer had fixed the problem a day earlier than planned.</p>
+    <p>"It's not magic," Arjun said slowly. "It's <em>guessing</em>. Very, very good guessing. When it's right, the record goes to Complete. When something changes and it's wrong, the record goes to Withdrawn. Either way, it gets closed."</p>
+    <p>"Ninety percent," Maya said. She had done the arithmetic in her head. "It's right ninety percent of the time."</p>
+    <p>"About that."</p>
+    <p>"About events that haven't happened yet."</p>
+    <p>"Yes."</p>
+    <p>She got up, walked to the balcony door, looked out at the neem tree, came back and sat down again. "Okay. Who's doing the guessing?"</p>
+    <p>That was the question. Arjun had been circling it all afternoon.</p>
+    <p>He opened one of the records in its rawest form, the full JSON object with every field the system recorded, the version nobody ever looked at because it was ugly and long and full of things only machines needed.</p>
+    <p>He scrolled down past the timestamp, the user, the source, the signature. Past the shard number and the ingest time and the schema version. Near the very bottom, below even Replication Status, was a field he had never seen in a production record.</p>
+    <div class="log">src_stream: fcst-internal</div>
+    <p>"fcst," Maya read. "Forecast?"</p>
+    <p>"Probably."</p>
+    <p>"Internal forecast stream." She frowned. "Have you ever heard of it?"</p>
+    <p>He thought about it carefully. He'd been at Asterion for fifteen years. He'd designed the audit system. He'd sat in hundreds of architecture reviews and read thousands of design documents. He knew every major data stream in the company by name.</p>
+    <p>"No," he said. "Never."</p>
+    <p>Something tugged at the back of his mind as he said it, faint and far away, like a name you know you've heard at a party years ago. He waited for it to come closer. It didn't.</p>
+    <p>"It's not in any design doc I've read," he said. "It's not in the data catalogue. It's not in the architecture diagrams."</p>
+    <p>"So somebody built a stream that writes predictions, and its predictions end up in the audit log." Maya pulled her knees up. "Is that deliberate?"</p>
+    <p>"It can't be. The audit log is supposed to be the one place in the company where everything is true. You'd never put guesses in it on purpose. It would make every record suspect."</p>
+    <p>"Then it's a mistake."</p>
+    <p>"Or someone doesn't care."</p>
+    <p>They sat with that for a while.</p>
+    <p class="beat">At 9:15, Maya scrolled back to the one record that didn't fit.</p>
+    <p>Four hundred and eleven records were closed. Complete or Withdrawn. Every forecast in three years had been checked against reality and resolved, usually within hours.</p>
+    <p>Except one.</p>
+    <div class="log"><span class="k">Timestamp:</span> 29 June 2026, 10:14:32 IST<br><span class="k">User:</span> arjun.mehra<br><span class="k">Source:</span> home broadband<br><span class="k">Previous Session:</span> S-4E91C8A2<br><span class="k">Replication Status:</span> <span class="pending">Pending</span></div>
+    <p>"Your login didn't happen," she said. "Not at 10:14. You were in the room."</p>
+    <p>"Yes."</p>
+    <p>"So it was wrong. By its own rules it should be Withdrawn now. Like the sick manager in Hyderabad. Like the developer on leave."</p>
+    <p>"It should."</p>
+    <p>"But it isn't." She turned to him. "Every other forecast it's ever made got closed. This one is overdue by eleven hours, and it's still sitting there. Pending. Like it's still expecting it to happen."</p>
+    <p>Arjun looked at the screen. His own name. His own home. A session that didn't exist.</p>
+    <p>He thought about his laptop on the top shelf of the bedroom cupboard, behind the winter blankets.</p>
+    <p>"It's waiting," Maya said quietly. "Arjun. It's waiting for you."</p>
+    <p>Her phone buzzed. They both flinched, and she laughed, a short, tired sound. It was a message from the team group. Rajiv had woken up briefly, recognised his wife and asked whether he'd finished his three numbers.</p>
+    <p>Maya read it twice, then put the phone down and wiped her eyes with the sleeve of her hoodie.</p>
+    <p>"Go home," she said. "Nisha's waiting too. And she's real."</p>
+    <p>He went home.</p>
+    <p>He ate the dinner Nisha had kept warm. He told her about Rajiv, and Maya, and the defibrillator that talked. He didn't tell her about the log.</p>
+    <p>At midnight he lay awake under the ceiling fan, listening to Nisha breathe, thinking about the shelf in the cupboard three metres away.</p>
+    <p>He didn't open it.</p>
+  </div>
+  <div class="end">END OF CHAPTER 6</div>
+</article>
+
+<nav class="pager">
+  <a href="chapter-5.html"><span class="small">Previous</span>← Chapter 5: Interrupted</a>
+  <a href="chapter-7.html" style="text-align:right"><span class="small">Next</span>Chapter 7: Facts, Not Theories →</a>
+</nav>
+
+<footer>© 2026 WittyVibe Studios · A work of fiction.</footer>
+</body>
+</html>

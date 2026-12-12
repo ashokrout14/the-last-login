@@ -41,7 +41,7 @@
     <button class="tile" data-id="nisha" aria-pressed="false"><img src="img/nisha.jpg" alt="" loading="lazy"><span class="name"><small>His wife</small>Nisha Mehra</span></button>
     <button class="tile" data-id="maya" aria-pressed="false"><img src="img/maya.jpg" alt="" loading="lazy"><span class="name"><small>Colleague</small>Maya Kapoor</span></button>
     <button class="tile" data-id="vikram" aria-pressed="false"><img src="img/vikram.jpg" alt="" loading="lazy"><span class="name"><small>Director</small>Vikram Sen</span></button>
-    <div class="tile locked" aria-label="Locked character, revealing soon"><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="name"><small>Access denied</small>Revealing soon</span></div>
+    <button class="tile" data-id="rajiv" aria-pressed="false"><img src="img/rajiv.jpg" alt="" loading="lazy"><span class="name"><small>Platform lead</small>Rajiv Iyer</span></button>
     <div class="tile locked" aria-label="Locked character, revealing soon"><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="name"><small>Access denied</small>Revealing soon</span></div>
   </div>
 
@@ -72,6 +72,10 @@ const CAST = {
     quote: "Since when does Vikram schedule his own meetings?", chips: ["Polished", "Unreadable", "Never in a hurry"],
     bio: "Asterion's Director of Engineering and the organiser of Monday's Architecture Review. His assistant runs his calendar. So far, he is only a name in a log: vikram.sen.",
     facts: [["Asterion Systems", "Works at"], ["Architecture Review", "Organiser of"], ["Chapter 2", "First mentioned"]] },
+  rajiv: { role: "Platform Engineering Lead", name: "Rajiv Iyer", accent: "#e0a070", glow: "rgba(224,160,112,.18)",
+    quote: "I'm breathing, yaar. I'm breathing all the time.", chips: ["Funny", "Loyal to his team", "Ignores his watch"],
+    bio: "Forty-six, runs Asterion's platform team and can turn any tense meeting into a tolerable one. His Pulse watch has been nagging him for weeks. He assumed it was broken.",
+    facts: [["Asterion Systems", "Works at"], ["Platform team", "Leads"], ["Chapter 4", "First appears"]] },
 };
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function show(id) {
