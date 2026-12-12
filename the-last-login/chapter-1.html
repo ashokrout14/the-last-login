@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1: Sunday Morning · The Last Login</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="../index.html">All stories</a>
+    <a href="index.html">Contents</a>
+    <a href="prologue.html" class="active">Read</a>
+    <a href="case-file.html">Case File</a>
+  </nav>
+</header>
+
+<article class="reader">
+  <div class="kicker">The Last Login · Chapter 1</div>
+  <h1>Sunday Morning</h1>
+  <p class="epigraph">Machines forget. People lie. Logs remember.</p>
+  <div class="dayline">DAY 1 · SUNDAY, 28 JUNE 2026</div>
+
+  <svg class="banner" viewBox="0 0 680 240" role="img" aria-label="A rainy Bengaluru morning seen from a balcony, with a laptop glowing on the table">
+    <defs>
+      <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2330"/><stop offset="1" stop-color="#13161b"/></linearGradient>
+      <radialGradient id="screenGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e3a840" stop-opacity=".35"/><stop offset="1" stop-color="#e3a840" stop-opacity="0"/></radialGradient>
+      <pattern id="rainP" width="60" height="60" patternUnits="userSpaceOnUse">
+        <g stroke="#b4c3d8" stroke-opacity=".25" stroke-linecap="round"><line x1="8" y1="2" x2="6" y2="14"/><line x1="38" y1="30" x2="36" y2="42"/><line x1="52" y1="8" x2="50" y2="20"/><line x1="22" y1="44" x2="20" y2="56"/></g>
+        <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="-8 60" dur=".6s" repeatCount="indefinite"/>
+      </pattern>
+    </defs>
+    <rect width="680" height="240" fill="url(#sky1)"/>
+    <path fill="#1a202a" d="M0 170h30v-30h40v20h30v-45h35v35h50v-60h28v40h45v-25h40v55h35v-35h55v-20h30v45h50v-65h25v40h50v-15h45v35h40v-50h40v40h37v80H0z"/>
+    <rect width="680" height="240" fill="url(#rainP)"/>
+    <!-- balcony railing -->
+    <g stroke="#2a313c" stroke-width="3"><line x1="0" y1="168" x2="680" y2="168"/></g>
+    <g stroke="#232a34" stroke-width="2">
+      <line x1="20" y1="168" x2="20" y2="240"/><line x1="70" y1="168" x2="70" y2="240"/><line x1="120" y1="168" x2="120" y2="240"/>
+      <line x1="560" y1="168" x2="560" y2="240"/><line x1="610" y1="168" x2="610" y2="240"/><line x1="660" y1="168" x2="660" y2="240"/>
+    </g>
+    <!-- table, laptop, coffee -->
+    <rect x="170" y="196" width="360" height="8" rx="2" fill="#0f1218"/>
+    <ellipse cx="350" cy="150" rx="150" ry="70" fill="url(#screenGlow)"/>
+    <path d="M285 120h130l-4 72H289z" fill="#0f1218" stroke="#2a313c"/>
+    <rect x="293" y="127" width="114" height="58" fill="#12161c"/>
+    <g font-family="Consolas, monospace" font-size="6" fill="#4b5462">
+      <text x="298" y="138">06:13 svc.backup OK</text><text x="298" y="148">06:19 svc.deploy OK</text><text x="298" y="158">06:24 svc.health OK</text>
+    </g>
+    <rect x="295" y="164" width="110" height="9" fill="#e3a840" fill-opacity=".12"/>
+    <text x="298" y="171" font-family="Consolas, monospace" font-size="6" fill="#e3a840">06-29 10:14 arjun.mehra</text>
+    <path d="M270 192h160l8 4H262z" fill="#1a1f27"/>
+    <path d="M468 178h20v18h-20z" fill="#1a1f27"/><path d="M488 182c6 0 6 9 0 9" fill="none" stroke="#1a1f27" stroke-width="2"/>
+    <path d="M474 172c0-4 4-4 4-8M480 172c0-4 4-4 4-8" stroke="#3a424e" stroke-width="1" fill="none"/>
+  </svg>
+
+  <div class="prose">
+    <p>The rain had started sometime before dawn.</p>
+    <p>By half past six, Bengaluru had faded behind a grey curtain. Only the outlines of apartment towers and the occasional glow of headlights showed through. The city was quieter than usual, as if even the traffic had agreed that Sunday deserved a slower start.</p>
+    <p>Arjun Mehra liked mornings like these.</p>
+    <p>Rain followed rules. Clouds gathered, pressure changed, water fell. After fifteen years of designing systems that served millions of people, he found predictable things restful.</p>
+    <p>"You promised," Nisha called from the kitchen.</p>
+    <p>"I know."</p>
+    <p>"No laptop before breakfast."</p>
+    <p>"One alert. Low priority."</p>
+    <p>She appeared in the doorway, holding a ladle like a judge holds a gavel. "Do you know your biggest problem?"</p>
+    <p>"I have several. You'll need to narrow it down."</p>
+    <p>"You can't tell curiosity from work."</p>
+    <p>He laughed. "I've been diagnosed."</p>
+    <p>She kissed his forehead, took his coffee hostage and walked back to the stove. "Five minutes, Mehra."</p>
+
+    <p class="beat">The alert was exactly as dull as he'd hoped.</p>
+    <div class="log">Authentication Service · Priority: Low · One failed token refresh.</div>
+    <p>He cleared it. Then, out of habit, he opened the audit logs.</p>
+    <p>Most engineers saw dashboards as walls of numbers. Arjun saw stories. Every line was a tiny piece of history: someone tried to reach something, at a certain time, from a certain place. Once an audit log was written, it could never be changed. That was the point of it. Machines crashed and people misremembered, but the log stayed true.</p>
+    <p>He scrolled without looking for anything in particular.</p>
+    <p>06:08. 06:13. 06:19. 06:24.</p>
+    <p>His finger stopped.</p>
+    <p>One line was perfectly ordinary, and that was what made it wrong.</p>
+    <p>The authentication had succeeded. The second factor had passed. The signature verified.</p>
+    <div class="log"><span class="k">Timestamp:</span> 29 June 2026, 10:14:32 IST</div>
+    <p class="beat">Tomorrow.</p>
+    <p>His first reaction wasn't fear. It was mild irritation. Every engineer collected timestamp bugs: time zones, caches, clocks drifting by a few seconds. He refreshed the page. The line stayed. He opened another browser and it was still there. He downloaded the raw file and found the same timestamp.</p>
+    <p>Now he was paying attention.</p>
+    <div class="log"><span class="k">User:</span> arjun.mehra</div>
+    <p>His own account.</p>
+    <p>The source IP was his home broadband, the router blinking quietly on the shelf behind him.</p>
+    <p>On his wrist, the Asterion Pulse watch gave a soft double buzz.</p>
+    <div class="log">Elevated heart rate detected. Take a mindful breath?</div>
+    <p>He dismissed it without looking. The company had handed out the watches last year as part of a wellness programme. Most people stopped wearing them within a month. Nisha said he kept his on because he liked being measured.</p>
+    <p>He checked his laptop clock: Sunday, 28 June. His phone agreed. So did an external time server.</p>
+    <p>Three independent clocks said today was Sunday.</p>
+    <p>One record said otherwise.</p>
+    <p>He pulled the notebook from the corner of the table. When something stopped making sense, he wrote facts, not theories.</p>
+    <div class="note">
+      <p>1. A successful login exists for tomorrow.</p>
+      <p>2. The user is me.</p>
+      <p>3. The source is my home network.</p>
+      <p>4. The record passes integrity verification.</p>
+    </div>
+    <p>Four facts and no explanation.</p>
+    <p>His phone lit up. <em>Maya Kapoor: Working on a Sunday? Shocking.</em></p>
+    <p>He didn't reply.</p>
+
+    <p class="beat">The record had changed.</p>
+    <p>He hadn't refreshed anything. A new field now sat beneath the others, and he was certain it hadn't been there a minute ago.</p>
+    <div class="log"><span class="k">Previous Session:</span> S-4E91C8A2</div>
+    <p>He copied it and searched the audit history. No results. He searched the archives. Nothing.</p>
+    <p>Below that, in smaller grey text, the kind of metadata no human was meant to read:</p>
+    <div class="log"><span class="k">Replication Status:</span> <span class="pending">Pending</span></div>
+    <p>He frowned. Authentication events didn't replicate. They didn't wait for anything. They just happened.</p>
+    <p>From the kitchen, Nisha called that breakfast was ready.</p>
+    <p>He didn't answer.</p>
+    <p class="beat">For fifteen years Arjun Mehra had trusted one thing above all others: audit logs record the past.</p>
+    <p>Yet among millions of ordinary events sat a record for a day that hadn't happened yet. It was waiting for a session that hadn't been created.</p>
+    <p>And it was waiting for him.</p>
+  </div>
+  <div class="end">END OF CHAPTER 1</div>
+</article>
+
+<nav class="pager">
+  <a href="prologue.html"><span class="small">Previous</span>← Prologue: Temporary</a>
+  <span style="text-align:right"><span class="small">Next</span>Chapter 2: Trust, Verify (coming soon)</span>
+</nav>
+
+<footer>© 2026 WittyVibe Studios · A work of fiction.</footer>
+</body>
+</html>

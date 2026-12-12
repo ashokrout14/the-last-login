@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prologue: Temporary · The Last Login</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="../index.html">All stories</a>
+    <a href="index.html">Contents</a>
+    <a href="prologue.html" class="active">Read</a>
+    <a href="case-file.html">Case File</a>
+  </nav>
+</header>
+
+<article class="reader">
+  <div class="kicker">The Last Login · Prologue</div>
+  <h1>Temporary</h1>
+  <div class="dayline">THREE YEARS EARLIER</div>
+
+  <svg class="banner" viewBox="0 0 680 220" role="img" aria-label="Server racks in a dark room, with one amber light blinking where two log streams are joined">
+    <defs>
+      <pattern id="units" width="70" height="14" patternUnits="userSpaceOnUse">
+        <rect x="6" y="3" width="58" height="9" rx="1" fill="#171b22"/>
+        <circle cx="56" cy="7.5" r="1.4" fill="#3f8f68"/>
+      </pattern>
+      <filter id="g2" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <g stroke="#242932">
+      <rect transform="translate(40 0)" x="0" y="28" width="70" height="168" fill="url(#units)"/>
+      <rect transform="translate(140 0)" x="0" y="28" width="70" height="168" fill="url(#units)"/>
+      <rect transform="translate(240 0)" x="0" y="28" width="70" height="168" fill="url(#units)"/>
+      <rect transform="translate(370 0)" x="0" y="28" width="70" height="168" fill="url(#units)"/>
+      <rect transform="translate(470 0)" x="0" y="28" width="70" height="168" fill="url(#units)"/>
+      <rect transform="translate(570 0)" x="0" y="28" width="70" height="168" fill="url(#units)"/>
+    </g>
+    <text x="275" y="20" fill="#8a919c" font-family="Consolas, monospace" font-size="10" text-anchor="middle">audit</text>
+    <text x="405" y="20" fill="#8a919c" font-family="Consolas, monospace" font-size="10" text-anchor="middle">fcst-internal</text>
+    <path d="M310 103 C 330 80, 350 126, 370 103" fill="none" stroke="#e3a840" stroke-width="1.5" stroke-dasharray="4 4">
+      <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="426" cy="105.5" r="5" fill="#e3a840" filter="url(#g2)" class="blink"/>
+    <circle cx="426" cy="105.5" r="1.8" fill="#f0c063" class="blink"/>
+    <text x="20" y="212" fill="#5b6370" font-family="Consolas, monospace" font-size="10">02:47 · migration +11h · // TEMPORARY</text>
+  </svg>
+
+  <div class="prose">
+    <p>At 2:47 a.m., the migration was eleven hours behind schedule.</p>
+    <p>The engineer had stopped noticing the hum of the war room long ago. Empty pizza boxes. A whiteboard crowded with arrows. Six people asleep in chairs, one still holding a phone.</p>
+    <p class="beat">Only one problem remained.</p>
+    <p>Two log streams refused to stay in sync. One was the audit trail the whole company trusted. The other was a stream nobody had explained to him, labelled only <code>fcst-internal</code>.</p>
+    <p>He didn't need to understand it. He just needed the migration to finish.</p>
+    <p>He wrote a replication rule in four lines, ugly and effective. It copied everything from one stream to the other until the migration was done.</p>
+    <p>He tested it. It worked.</p>
+    <p>Above the rule, out of habit, he typed a comment.</p>
+    <div class="log">// TEMPORARY — remove after migration</div>
+    <p>He saved it, pushed it and watched the deployment turn green.</p>
+    <p>Then he went home, slept for fourteen hours and never thought about it again.</p>
+    <p class="beat">The rule kept running.</p>
+    <p>It did exactly what he had told it to do.</p>
+    <p>For three years.</p>
+  </div>
+  <div class="end">· · ·</div>
+</article>
+
+<nav class="pager">
+  <a href="index.html"><span class="small">Back</span>Contents</a>
+  <a href="chapter-1.html" style="text-align:right"><span class="small">Next</span>Chapter 1: Sunday Morning →</a>
+</nav>
+
+<footer>© 2026 WittyVibe Studios · A work of fiction.</footer>
+</body>
+</html>

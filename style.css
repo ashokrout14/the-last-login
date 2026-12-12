@@ -177,3 +177,24 @@ footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: cent
 @media (prefers-reduced-motion: reduce) {
   .rain, .skyline .win-on, .caret, .banner .blink, .terminal .row.future { animation: none; }
 }
+
+/* ---------- Library home ---------- */
+.lib-hero { max-width: 1000px; margin: 0 auto; padding: 88px 24px 40px; }
+.lib-hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 72px); line-height: 1.05; margin: 14px 0 18px; }
+.lib-hero p { max-width: 600px; color: var(--muted); font-size: 18px; margin: 0; }
+.lib-grid { max-width: 1000px; margin: 0 auto; padding: 24px 24px 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+.story-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg-2); color: var(--text); transition: border-color .2s, transform .2s; }
+a.story-card:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+.story-card .art { display: block; width: 100%; height: 190px; background: #10141b; }
+.story-card .info { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.story-card .tags { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.story-card h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 0; line-height: 1.15; }
+.story-card .tag-line { font-family: var(--serif); font-style: italic; color: var(--muted); margin: 0; }
+.story-card .blurb { font-size: 15px; margin: 0; }
+.story-card .meta { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+.story-card .meta .go { color: var(--accent); font-weight: 600; }
+.status { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(95,185,138,.4); color: var(--ok); }
+.story-card.soon { border-style: dashed; background: transparent; justify-content: center; align-items: center; text-align: center; min-height: 360px; padding: 32px; color: var(--muted); }
+.story-card.soon h2 { color: var(--text); font-size: 24px; margin: 14px 0 8px; }
+.story-card.soon svg { width: 40px; height: 40px; color: var(--muted); }
+footer a { color: var(--muted); text-decoration: underline; }
