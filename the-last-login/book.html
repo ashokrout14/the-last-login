@@ -2602,20 +2602,21 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
 <script>
 (() => {
   const $ = id => document.getElementById(id);
+  const BOOK = "The Last Login", KEY = "tll-book";
   const book = $("book"), clip = $("clip");
   const secs = [...clip.querySelectorAll(".sec")];
   const flows = secs.map(s => s.querySelector(".flow"));
   flows.forEach(f => { const m = document.createElement("div"); m.className = "mk"; f.appendChild(m); });
   const FRONT = secs.filter(s => s.classList.contains("front") && !s.classList.contains("back")).length;
   const THEMES = ["paper", "sepia", "night"], SW = {paper:"#f4ecdc", sepia:"#e7d7b8", night:"#171a1f"};
-  const store = (() => { try { return JSON.parse(localStorage.getItem("tll-book") || "{}"); } catch (e) { return {}; } })();
+  const store = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })();
   let fs = store.fs || (innerWidth < 640 ? 17 : 19);
   let theme = THEMES.includes(store.theme) ? store.theme : "paper";
   let bodyTotal = 1, S = 0, P = 0, spread = true, pageW = 0, pageH = 0, counts = [], starts = [], total = 1, busy = false;
 
   function save() {
     const frac = counts[S] ? P / counts[S] : 0;
-    try { localStorage.setItem("tll-book", JSON.stringify({ s: secs[S].id, f: frac, fs, theme })); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify({ s: secs[S].id, f: frac, fs, theme })); } catch (e) {}
   }
   const step = () => spread ? 2 : 1;
   const isCover = i => secs[i].id === "cover";
@@ -2694,11 +2695,11 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     $("leafR").classList.toggle("void", false);
     const sec = secs[S], title = sec.dataset.title, body = S >= FRONT && !sec.classList.contains("back");
     const blankR = spread && P + 1 >= counts[S];
-    $("headL").textContent = body ? (spread ? "The Last Login" : title) : "";
+    $("headL").textContent = body ? (spread ? BOOK : title) : "";
     $("headR").textContent = body && spread && !blankR ? title : "";
     $("footL").textContent = pageLabel(S, P);
     $("footR").textContent = spread && !blankR ? pageLabel(S, P + 1) : "";
-    $("where").textContent = body ? title : "The Last Login";
+    $("where").textContent = body ? title : BOOK;
     const g = starts[S] + P + 1;
     $("slider").value = g;
     const pct = Math.round((g - 1) / Math.max(1, total - 1) * 100);
@@ -2730,7 +2731,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
       const left = p % 2 === 0;
       const h = $(left ? "headL" : "headR").cloneNode(), ft = $(left ? "footL" : "footR").cloneNode();
       h.removeAttribute("id"); ft.removeAttribute("id");
-      h.textContent = !body ? "" : left ? "The Last Login" : secs[i].dataset.title;
+      h.textContent = !body ? "" : left ? BOOK : secs[i].dataset.title;
       ft.textContent = pageLabel(i, p);
       if (!left) h.style.left = ft.style.left = (parseFloat(h.style.left) - pageW) + "px";
       el.append(h, ft);
@@ -2837,7 +2838,8 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); dx < 0 ? next() : prev(); }
   });
-  $("dtoc").innerHTML = document.querySelector("#contents .btoc").innerHTML;
+  const ctoc = document.querySelector("#contents .btoc");
+  if (ctoc) $("dtoc").innerHTML = ctoc.innerHTML; else $("tocBtn").style.display = "none";
   $("tocBtn").onclick = () => $("drawer").classList.add("open");
   $("drawer").addEventListener("click", e => {
     const a = e.target.closest("a[data-go]");
