@@ -22,7 +22,7 @@ body[data-theme="night"]{--page:#171a1f;--ink:#d3d6db;--muted:#868d98;--acc:#e3a
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden;
-  display:grid;grid-template-rows:52px 1fr 58px;-webkit-tap-highlight-color:transparent}
+  display:grid;grid-template-rows:52px 1fr 58px;grid-template-columns:minmax(0,1fr);-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
 
@@ -155,7 +155,10 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
 .bottom .nav{width:38px;height:34px;border-radius:7px;border:1px solid var(--line);color:var(--text);font-size:16px}
 .bottom .nav:disabled{opacity:.3;cursor:default}
 .bottom input[type=range]{flex:1;accent-color:var(--amber);min-width:60px}
-.bottom .lbl{white-space:nowrap;min-width:120px;text-align:right}
+.bottom .lbl{white-space:nowrap;min-width:150px;text-align:right}
+.pgbox input{width:3.4em;height:28px;background:#0c0e11;border:1px solid var(--line);color:var(--text);font:inherit;text-align:center;border-radius:6px;padding:0 2px;margin-left:4px}
+.pgbox input:focus{outline:none;border-color:var(--amber)}
+.pgbox input::placeholder{color:var(--mutedui)}
 
 /* drawer */
 .drawer{position:fixed;inset:0;z-index:50;display:none}
@@ -172,7 +175,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
 .drawer .btoc li.act{color:var(--amber)}
 .hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(19,22,27,.92);border:1px solid var(--line);color:var(--text);
   font-size:13px;padding:8px 14px;border-radius:999px;z-index:20;transition:opacity .5s;pointer-events:none;white-space:nowrap}
-@media (max-width:640px){.prose p{text-align:left}.top .back span{display:none}.bottom .lbl{min-width:0;font-size:11px}.tools button{padding:0 7px}}
+@media (max-width:640px){.prose p{text-align:left}.top .back span{display:none}.bottom{gap:8px;padding:0 10px}.bottom .lbl{min-width:0;font-size:11px}#pgTxt{display:none}.bottom input[type=range]{min-width:40px}.tools button{padding:0 7px}}
 @media (prefers-reduced-motion:reduce){.slide{animation:none}}
 </style>
 </head>
@@ -2587,7 +2590,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
 <footer class="bottom">
   <button class="nav" id="prevBtn" aria-label="Previous page">‹</button>
   <input type="range" id="slider" min="1" max="1" value="1" aria-label="Position in book">
-  <span class="lbl" id="lbl"></span>
+  <span class="lbl"><label class="pgbox" title="Type a page number and press Enter">p.<input id="pgIn" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Go to page number" autocomplete="off" placeholder="–"></label><span id="pgOf"></span><span id="pgTxt"></span></span>
   <button class="nav" id="nextBtn" aria-label="Next page">›</button>
 </footer>
 
@@ -2608,7 +2611,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
   const store = (() => { try { return JSON.parse(localStorage.getItem("tll-book") || "{}"); } catch (e) { return {}; } })();
   let fs = store.fs || (innerWidth < 640 ? 17 : 19);
   let theme = THEMES.includes(store.theme) ? store.theme : "paper";
-  let S = 0, P = 0, spread = true, pageW = 0, pageH = 0, counts = [], starts = [], total = 1, busy = false;
+  let bodyTotal = 1, S = 0, P = 0, spread = true, pageW = 0, pageH = 0, counts = [], starts = [], total = 1, busy = false;
 
   function save() {
     const frac = counts[S] ? P / counts[S] : 0;
@@ -2658,6 +2661,8 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     starts = []; let n = 0;
     counts.forEach((c, i) => { starts[i] = n; n += spread ? Math.ceil(c / 2) * 2 : c; });
     total = n;
+    const lb = secs.findIndex(s => s.classList.contains("back")) - 1;
+    bodyTotal = starts[lb] + counts[lb] - starts[FRONT];
     const bodyStart = starts[FRONT];
     document.querySelectorAll("[data-pg]").forEach(e => {
       const i = secs.findIndex(s => s.id === e.dataset.pg); e.textContent = starts[i] - bodyStart + 1;
@@ -2690,7 +2695,9 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     const g = starts[S] + P + 1;
     $("slider").value = g;
     const pct = Math.round((g - 1) / Math.max(1, total - 1) * 100);
-    $("lbl").textContent = body ? `p. ${pageLabel(S, P)} · ${pct}%` : `${pct}%`;
+    if (document.activeElement !== $("pgIn")) $("pgIn").value = body ? pageLabel(S, P) : "";
+    $("pgOf").textContent = ` / ${bodyTotal}`;
+    $("pgTxt").textContent = ` · ${pct}%`;
     $("prevBtn").disabled = S === 0 && P === 0;
     $("nextBtn").disabled = S === secs.length - 1 && P >= lastStart(S);
     document.querySelectorAll("#dtoc a").forEach(a => a.classList.toggle("cur", a.dataset.go === sec.id));
@@ -2746,6 +2753,10 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     const fB = document.createElement("div"); fB.className = "face b";
     if (dir > 0) { snapshot(...L(oS, oP), still); snapshot(...R(oS, oP), fF); snapshot(...L(nS, nP), fB); }
     else { snapshot(...R(oS, oP), still); snapshot(...L(oS, oP), fF); snapshot(...R(nS, nP), fB); }
+    if (still.classList.contains("void")) {
+      // opening the cover: hide the new left page (and its shadow) until the cover lands on it
+      Object.assign(still.style, { background: "var(--bg)", left: "-90px", top: "-90px", width: pageW + 90 + "px", height: pageH + 180 + "px" });
+    }
     const shF = document.createElement("div"); shF.className = "shade"; fF.appendChild(shF);
     const shS = document.createElement("div"); shS.className = "shade"; still.appendChild(shS);
     sheet.append(fF, fB);
@@ -2779,11 +2790,22 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     S = i; P = Math.min(lastStart(i), g - 1 - starts[i]); if (spread) P -= P % 2; render();
   }
 
+  // go to a typed page number (body pages are numbered from the Prologue)
+  $("pgIn").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const n = parseInt($("pgIn").value, 10);
+      if (n > 0) gotoGlobal(starts[FRONT] + Math.min(n, bodyTotal));
+      $("pgIn").blur(); render();
+    } else if (e.key === "Escape") { $("pgIn").blur(); render(); }
+  });
+  $("pgIn").addEventListener("focus", () => $("pgIn").select());
+  $("pgIn").addEventListener("blur", () => setTimeout(render, 0));
+
   // inputs
   $("nextBtn").onclick = next; $("prevBtn").onclick = prev;
   $("slider").oninput = e => {
     const g = +e.target.value; let i = secs.length - 1; while (i > 0 && starts[i] >= g) i--;
-    $("lbl").textContent = secs[i].dataset.title.split(":")[0];
+    $("pgTxt").textContent = " · " + secs[i].dataset.title.split(":")[0];
   };
   $("slider").onchange = e => gotoGlobal(+e.target.value);
   addEventListener("keydown", e => {
