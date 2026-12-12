@@ -55,7 +55,7 @@ a{color:inherit}
 .mk{display:block;height:1px}
 .head,.foot{position:absolute;z-index:4;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-.foot{letter-spacing:.08em;font-size:11px}
+.foot{letter-spacing:.08em;font-size:11px;text-transform:none}
 
 /* prose */
 .prose p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto;orphans:2;widows:2}
@@ -2673,8 +2673,15 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     render();
   }
 
+  function roman(n) {
+    let s = "";
+    for (const [v, r] of [[1000,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]]) while (n >= v) { s += r; n -= v; }
+    return s;
+  }
+  // front matter (after the cover) is numbered i, ii, iii...; the story from the Prologue 1, 2, 3...
   function pageLabel(i, p) {
-    if (i < FRONT || p >= counts[i] || secs[i].classList.contains("back")) return "";
+    if (p >= counts[i] || isCover(i) || secs[i].classList.contains("back")) return "";
+    if (i < FRONT) return roman(starts[i] + p - starts[1] + 1);
     return String(starts[i] + p - starts[FRONT] + 1);
   }
 
@@ -2696,6 +2703,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     $("slider").value = g;
     const pct = Math.round((g - 1) / Math.max(1, total - 1) * 100);
     if (document.activeElement !== $("pgIn")) $("pgIn").value = body ? pageLabel(S, P) : "";
+    $("pgIn").placeholder = body ? "–" : (pageLabel(S, P) || "–");
     $("pgOf").textContent = ` / ${bodyTotal}`;
     $("pgTxt").textContent = ` · ${pct}%`;
     $("prevBtn").disabled = S === 0 && P === 0;
@@ -2718,11 +2726,11 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     wrap.style.cssText = "position:absolute;inset:0;overflow:hidden";
     wrap.appendChild(f); el.appendChild(wrap);
     const body = i >= FRONT && !secs[i].classList.contains("back");
-    if (body && !isCover(i)) {
+    if (!isCover(i) && !secs[i].classList.contains("back")) {
       const left = p % 2 === 0;
       const h = $(left ? "headL" : "headR").cloneNode(), ft = $(left ? "footL" : "footR").cloneNode();
       h.removeAttribute("id"); ft.removeAttribute("id");
-      h.textContent = left ? "The Last Login" : secs[i].dataset.title;
+      h.textContent = !body ? "" : left ? "The Last Login" : secs[i].dataset.title;
       ft.textContent = pageLabel(i, p);
       if (!left) h.style.left = ft.style.left = (parseFloat(h.style.left) - pageW) + "px";
       el.append(h, ft);
