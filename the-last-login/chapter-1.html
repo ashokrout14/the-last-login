@@ -24,38 +24,33 @@
   <p class="epigraph">Machines forget. People lie. Logs remember.</p>
   <div class="dayline">DAY 1 · SUNDAY, 28 JUNE 2026</div>
 
-  <svg class="banner" viewBox="0 0 680 240" role="img" aria-label="A rainy Bengaluru morning seen from a balcony, with a laptop glowing on the table">
-    <defs>
-      <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2330"/><stop offset="1" stop-color="#13161b"/></linearGradient>
-      <radialGradient id="screenGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e3a840" stop-opacity=".35"/><stop offset="1" stop-color="#e3a840" stop-opacity="0"/></radialGradient>
-      <pattern id="rainP" width="60" height="60" patternUnits="userSpaceOnUse">
-        <g stroke="#b4c3d8" stroke-opacity=".25" stroke-linecap="round"><line x1="8" y1="2" x2="6" y2="14"/><line x1="38" y1="30" x2="36" y2="42"/><line x1="52" y1="8" x2="50" y2="20"/><line x1="22" y1="44" x2="20" y2="56"/></g>
-        <animateTransform attributeName="patternTransform" type="translate" from="0 0" to="-8 60" dur=".6s" repeatCount="indefinite"/>
-      </pattern>
-    </defs>
-    <rect width="680" height="240" fill="url(#sky1)"/>
-    <path fill="#1a202a" d="M0 170h30v-30h40v20h30v-45h35v35h50v-60h28v40h45v-25h40v55h35v-35h55v-20h30v45h50v-65h25v40h50v-15h45v35h40v-50h40v40h37v80H0z"/>
-    <rect width="680" height="240" fill="url(#rainP)"/>
-    <!-- balcony railing -->
-    <g stroke="#2a313c" stroke-width="3"><line x1="0" y1="168" x2="680" y2="168"/></g>
-    <g stroke="#232a34" stroke-width="2">
-      <line x1="20" y1="168" x2="20" y2="240"/><line x1="70" y1="168" x2="70" y2="240"/><line x1="120" y1="168" x2="120" y2="240"/>
-      <line x1="560" y1="168" x2="560" y2="240"/><line x1="610" y1="168" x2="610" y2="240"/><line x1="660" y1="168" x2="660" y2="240"/>
-    </g>
-    <!-- table, laptop, coffee -->
-    <rect x="170" y="196" width="360" height="8" rx="2" fill="#0f1218"/>
-    <ellipse cx="350" cy="150" rx="150" ry="70" fill="url(#screenGlow)"/>
-    <path d="M285 120h130l-4 72H289z" fill="#0f1218" stroke="#2a313c"/>
-    <rect x="293" y="127" width="114" height="58" fill="#12161c"/>
-    <g font-family="Consolas, monospace" font-size="6" fill="#4b5462">
-      <text x="298" y="138">06:13 svc.backup OK</text><text x="298" y="148">06:19 svc.deploy OK</text><text x="298" y="158">06:24 svc.health OK</text>
-    </g>
-    <rect x="295" y="164" width="110" height="9" fill="#e3a840" fill-opacity=".12"/>
-    <text x="298" y="171" font-family="Consolas, monospace" font-size="6" fill="#e3a840">06-29 10:14 arjun.mehra</text>
-    <path d="M270 192h160l8 4H262z" fill="#1a1f27"/>
-    <path d="M468 178h20v18h-20z" fill="#1a1f27"/><path d="M488 182c6 0 6 9 0 9" fill="none" stroke="#1a1f27" stroke-width="2"/>
-    <path d="M474 172c0-4 4-4 4-8M480 172c0-4 4-4 4-8" stroke="#3a424e" stroke-width="1" fill="none"/>
-  </svg>
+  <figure class="con" role="img" aria-label="Arjun's laptop on Sunday morning, showing the audit log. One successful login, for his own account from his home network, is dated tomorrow, 29 June at 10:14:32. A watch notification reports an elevated heart rate.">
+    <div class="con-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">console.asterion.internal / <b>audit-logs</b> / prod</span><span class="clock">Sun 28 Jun · 06:31</span></div>
+    <div class="con-head"><h4>Audit logs</h4><div class="flt"><span>Service: Authentication</span><span>Region: ap-south-1</span><span>Last 1 hour</span></div></div>
+    <div class="con-main">
+      <div class="rows">
+        <div class="r th"><span>Seq</span><span>Timestamp</span><span>Event</span><span></span></div>
+        <div class="r"><span>4416</span><span>06-28 06:08:52</span><span>svc.backup token.refresh</span><span class="ok">OK</span></div>
+        <div class="r"><span>4417</span><span>06-28 06:13:41</span><span>svc.batch login</span><span class="ok">OK</span></div>
+        <div class="r"><span>4418</span><span>06-28 06:19:07</span><span>svc.deploy role.assume</span><span class="ok">OK</span></div>
+        <div class="r sel"><span>4419</span><span>06-29 10:14:32</span><span>arjun.mehra login</span><span>OK</span></div>
+        <div class="r"><span>4420</span><span>06-28 06:24:55</span><span>svc.health api.call</span><span class="ok">OK</span></div>
+      </div>
+      <div class="det">
+        <div class="t">Event details · seq 4419</div>
+        <dl>
+          <dt>Timestamp</dt><dd class="fut">29 Jun 2026, 10:14:32 IST</dd>
+          <dt>User</dt><dd>arjun.mehra</dd>
+          <dt>Source</dt><dd>home broadband</dd>
+          <dt>Second factor</dt><dd class="ok">passed</dd>
+          <dt>Signature</dt><dd class="ok">verified ✓</dd>
+          <dt class="late">Previous session</dt><dd class="late">S-4E91C8A2</dd>
+          <dt class="late d2">Replication</dt><dd class="late d2 pend">Pending</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="watch-toast" aria-hidden="true"><span class="ic">♥</span><span><b>Pulse</b><small>Elevated heart rate detected</small></span></div>
+  </figure>
 
   <div class="prose">
     <p>The rain had started sometime before dawn.</p>
