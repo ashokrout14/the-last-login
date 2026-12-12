@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 2: Trust, Verify · The Last Login</title>
+<meta name="description" content="Arjun tries nine times to prove the impossible record is fake. Then he calls Maya.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="../index.html">All stories</a>
+    <a href="index.html">Contents</a>
+    <a href="prologue.html" class="active">Read</a>
+    <a href="case-file.html">Case File</a>
+    <a href="characters.html">Characters</a>
+  </nav>
+</header>
+
+<article class="reader">
+  <div class="kicker">The Last Login · Chapter 2</div>
+  <h1>Trust, Verify</h1>
+  <p class="epigraph">Facts don't become less true because they're impossible.</p>
+  <div class="dayline">DAY 1 · SUNDAY, 28 JUNE 2026</div>
+
+  <svg class="banner" viewBox="0 0 680 220" role="img" aria-label="A video call with two people, and an audit log line glowing amber between them">
+    <defs>
+      <linearGradient id="c2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2130"/><stop offset="1" stop-color="#12151b"/></linearGradient>
+      <radialGradient id="c2glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e3a840" stop-opacity=".25"/><stop offset="1" stop-color="#e3a840" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="680" height="220" fill="url(#c2bg)"/>
+    <rect x="40" y="28" width="600" height="164" rx="12" fill="#0f1218" stroke="#2a313c"/>
+    <circle cx="58" cy="44" r="4" fill="#2c323c"/><circle cx="72" cy="44" r="4" fill="#2c323c"/><circle cx="86" cy="44" r="4" fill="#2c323c"/>
+    <text x="340" y="48" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5b6370">Teams · Arjun Mehra, Maya Kapoor · 08:41</text>
+    <!-- left tile: Arjun -->
+    <rect x="56" y="60" width="180" height="116" rx="8" fill="#171c24"/>
+    <circle cx="146" cy="104" r="20" fill="#232a35"/><path d="M106 176c0-28 18-40 40-40s40 12 40 40z" fill="#232a35"/>
+    <g fill="none" stroke="#e3a840" stroke-width="1.2" opacity=".7"><rect x="134" y="99" width="10" height="7" rx="2"/><rect x="148" y="99" width="10" height="7" rx="2"/></g>
+    <text x="64" y="170" font-family="Consolas, monospace" font-size="9" fill="#8a919c">Arjun</text>
+    <!-- right tile: Maya -->
+    <rect x="444" y="60" width="180" height="116" rx="8" fill="#171c24"/>
+    <circle cx="534" cy="78" r="9" fill="#232a35"/>
+    <circle cx="534" cy="104" r="20" fill="#232a35"/><path d="M494 176c0-28 18-40 40-40s40 12 40 40z" fill="#232a35"/>
+    <text x="452" y="170" font-family="Consolas, monospace" font-size="9" fill="#8a919c">Maya</text>
+    <!-- shared log -->
+    <ellipse cx="340" cy="118" rx="110" ry="50" fill="url(#c2glow)"/>
+    <rect x="252" y="66" width="176" height="104" rx="6" fill="#12161c" stroke="#242932"/>
+    <g font-family="Consolas, monospace" font-size="7.5" fill="#4b5462">
+      <text x="260" y="82">06-28 06:24 svc.health OK</text>
+      <text x="260" y="96">06-29 10:14 arjun.mehra</text>
+      <text x="260" y="110">prev_session S-4E91C8A2</text>
+    </g>
+    <rect x="256" y="118" width="168" height="12" fill="#e3a840" fill-opacity=".12"/>
+    <text x="260" y="127" font-family="Consolas, monospace" font-size="7.5" fill="#e3a840">06-29 09:45 calendar.create</text>
+    <text x="260" y="143" font-family="Consolas, monospace" font-size="7.5" fill="#e3a840" class="blink">06-29 10:30 status=INTERRUPTED</text>
+    <text x="260" y="158" font-family="Consolas, monospace" font-size="7.5" fill="#4b5462">replication=PENDING</text>
+  </svg>
+
+  <div class="prose">
+    <p>The coffee had stained the notebook.</p>
+    <p>Arjun noticed only because the ink had begun to spread. One careless movement of his mug had blurred the word <em>Observation</em> into a soft blue cloud, the letters dissolving at their edges like a city in rain.</p>
+    <p>He stared at it for a while.</p>
+    <p>Then he turned to a clean page and copied all four facts again, slowly, one line at a time.</p>
+    <p>Not because he was afraid of losing them. He could have recited them in his sleep.</p>
+    <p>He copied them because writing something twice forced him to ask the question every good engineer eventually learns to ask, usually the hard way.</p>
+    <p class="beat"><em>What if my first assumption is wrong?</em></p>
+    <p>His first assumption was simple. Somewhere, somehow, he had made a mistake.</p>
+    <p>So he set out to find it.</p>
+
+    <p class="beat">He started with time, because time was the usual suspect.</p>
+    <p>He pointed his laptop at three independent public time servers, one in Mumbai, one in Singapore and one in Frankfurt, and asked each of them the same question. All three gave the same answer, to the millisecond. It was Sunday, a little after eight in the morning.</p>
+    <p>One.</p>
+    <p>He closed the web console and pulled the record through the command-line tool instead, bypassing the dashboard and every screen designed to make data look friendly.</p>
+    <p>The record came back exactly as before. Tomorrow. His account. His home network.</p>
+    <p>Two.</p>
+    <p>He requested the raw storage object directly, the actual file sitting in the archive, the version no human was supposed to need. He verified its digital signature against the platform's public key.</p>
+    <p>Valid.</p>
+    <p>Three. Four.</p>
+    <p>He calculated a checksum, downloaded the file again and calculated it a second time. The two strings of letters and numbers matched character for character.</p>
+    <p>Five.</p>
+    <p>He logged in from a fresh virtual machine that had never touched his account, in a different region, through a different network path.</p>
+    <p>Six. Seven. Eight.</p>
+    <p>Each test was a small door he expected to open onto an ordinary explanation. Each one closed quietly in his face.</p>
+    <p>What surprised him was not the result. It was how he felt about it.</p>
+    <p>He wasn't excited. A younger engineer might have been. A younger engineer might have felt the thrill of having found something nobody else had seen.</p>
+    <p>Arjun felt only a slow, sinking disappointment, the kind you feel when you check a lottery ticket you never expected to win, except in reverse. He wanted this to be a bug. Bugs had explanations. Bugs had fixes and tickets and post-mortems with neat bullet points.</p>
+    <p>He ran the ninth test, a comparison against the backup copy stored in another region three hundred kilometres away.</p>
+    <p>Identical.</p>
+    <p>Nine.</p>
+
+    <p class="beat">"You've been talking to yourself."</p>
+    <p>Nisha stood in the doorway with a plate of dosas he had forgotten existed.</p>
+    <p>"Counting," he said.</p>
+    <p>"Counting what?"</p>
+    <p>"The number of times I've tried to prove I'm wrong."</p>
+    <p>She set the plate beside the laptop, well away from the coffee. "And how's that going?"</p>
+    <p>"Badly."</p>
+    <p>She studied his face for a moment. Fifteen years of marriage had taught her to tell his work face from his worried face. This was neither. This was something she hadn't seen before.</p>
+    <p>"Eat," she said simply, and left him alone.</p>
+    <p>That was the thing about Nisha. She knew exactly when a question would help, and exactly when it wouldn't.</p>
+
+    <p class="beat">Among everyone Arjun had worked with in fifteen years, there were only three people whose opinion could make him abandon his own.</p>
+    <p>Maya Kapoor was one of them.</p>
+    <p>Not because she was always right. She would be the first to tell you she wasn't.</p>
+    <p>Because she had no interest in being right. She was only interested in why everyone else might be wrong.</p>
+    <p>Junior engineers dreaded presenting to her. Senior engineers quietly booked time with her before presenting to anyone else. Two years earlier she had stopped a release that would have taken down payments across three countries, by asking one question about a single configuration value that eleven other people had approved.</p>
+    <p>Since then Arjun had followed a simple rule. Whenever he was certain he was right, he asked Maya to prove him wrong.</p>
+    <p>He picked up his phone. Her message from earlier was still there.</p>
+    <p><em>Working on a Sunday? Shocking.</em></p>
+    <p>His thumb hovered over the call button.</p>
+    <p>He locked the phone.</p>
+    <p>He stood up, walked to the balcony and watched the rain bead along the railing. He came back, refilled his coffee, and noticed his hand wasn't entirely steady.</p>
+    <p>This wasn't about asking for help. He asked for help all the time. It was about saying something out loud that he could never take back.</p>
+    <p><em>I think our audit system has a record from tomorrow.</em></p>
+    <p>Said quietly in his head, it sounded like a puzzle.</p>
+    <p>Said out loud to a colleague, it would sound like a man who needed a long holiday.</p>
+    <p>He unlocked the phone and pressed Call before he could think about it any further.</p>
+
+    <p class="beat">Maya appeared on screen in an oversized grey hoodie, hair piled on top of her head, a mug balanced dangerously close to her keyboard. Behind her, a bookshelf leaned under the weight of more books than shelf.</p>
+    <p>"You never call," she said. "You message. Calling means it's either very good or very bad."</p>
+    <p>"I don't know which yet."</p>
+    <p>"That's worse." She put the mug down. "Show me."</p>
+    <p>He shared his screen and said nothing. He wanted her to find it herself, without him pointing.</p>
+    <p>She leaned towards her camera. Her eyes moved down the rows of the audit log the way a pianist's eyes move down a score.</p>
+    <p>They stopped.</p>
+    <p>Arjun waited for a reaction. A laugh, a frown, a sharp intake of breath.</p>
+    <p>None came.</p>
+    <p>Instead, after a long moment, she asked a single question.</p>
+    <p>"How many times have you tried to disprove it?"</p>
+    <p>"Nine."</p>
+    <p>She nodded slowly. "Good."</p>
+    <p>"Why good?"</p>
+    <p>"Because if you'd called me after the first one," she said, the corner of her mouth lifting, "I would have hung up."</p>
+    <p>For the first time that morning, Arjun laughed.</p>
+
+    <p class="beat">She didn't take his word for anything. That was the point of her.</p>
+    <p>She logged in from her own laptop, on her own network, with her own account, and pulled the same record. She verified the signature herself. She checked the time servers herself. She typed slowly and deliberately, narrating under her breath like someone defusing something.</p>
+    <p>Every result matched his.</p>
+    <p>"Okay," she said finally. "It's real. Or at least, it's as real as anything else in that system."</p>
+    <p>"That's what worries me."</p>
+    <p>She scrolled to the bottom of the record. "Your previous session doesn't exist."</p>
+    <p>"No."</p>
+    <p>"And what's this?" She highlighted a line of small grey text.</p>
+    <div class="log"><span class="k">Replication Status:</span> <span class="pending">Pending</span></div>
+    <p>"I saw it," Arjun said. "I don't understand it."</p>
+    <p>"Authentication events don't wait for anything," Maya said, mostly to herself. "They happen, they're written, they're done. Pending means something is supposed to happen <em>after</em>. Pending means waiting for confirmation."</p>
+    <p>"Confirmation of what?"</p>
+    <p>She didn't answer.</p>
+    <p>It was Arjun who noticed the next thing, and he noticed it because he had designed half the system she was looking at.</p>
+    <p>"Look at the sequence number."</p>
+    <p>Every record in the log carried a number, one higher than the record before it, like pages in a book. If someone had forced a record in afterwards, out of order, the numbers would show a gap or a duplicate, a seam where the new page had been glued in.</p>
+    <p>There was no seam.</p>
+    <p>The record from tomorrow sat between two records from this morning, numbered perfectly in sequence, as if it had always belonged exactly there.</p>
+    <p>Maya was quiet for a long time.</p>
+    <p>"It wasn't inserted," she said at last.</p>
+    <p>"No."</p>
+    <p>"It was <em>written</em>. In order. When those other records were written." She rubbed her forehead. "Arjun, that's not a hack. Hacks leave fingerprints. This has none."</p>
+
+    <p class="beat">She took a notebook from somewhere off camera. Unlike Arjun's, hers held diagrams instead of sentences. She drew three boxes joined by arrows and held the page up to the camera.</p>
+    <p>"Session A. Session B. Session C. Each one points back to the one before it, like a chain."</p>
+    <p>"I know how sessions work."</p>
+    <p>"I know you do. I'm explaining it to myself." She tapped the first box. "Imagine opening a novel and starting to read Chapter Two. Then you go back to find Chapter One, and it isn't there. Not torn out. Never printed."</p>
+    <p>"You'd assume the book was misprinted."</p>
+    <p>"Exactly." She lowered the notebook. "Your login tomorrow says it's Chapter Two. It points back to Chapter One. Chapter One was never written."</p>
+    <p>She paused.</p>
+    <p>"Yet."</p>
+    <p>The word hung between them.</p>
+    <p>On Arjun's wrist, the Pulse watch buzzed twice. <em>Elevated heart rate detected.</em> He dismissed it.</p>
+    <p>On the screen, Maya glanced down at her own wrist. Hers had buzzed too. She silenced it without comment and went on talking.</p>
+    <p>"So either someone is very, very good," she said, "or—"</p>
+
+    <p class="beat">Neither of them noticed that the audit log had changed.</p>
+    <p>There had been no refresh, no flicker and no sound. One new line had simply appeared at the bottom of the screen, sitting there as if it had always been part of the page.</p>
+    <p>Waiting.</p>
+    <p>"—or there's an explanation neither of us has thought of," Maya was saying, "and in my experience that's usually the—"</p>
+    <p>She stopped mid-sentence.</p>
+    <p>"...Arjun."</p>
+    <p>"What?"</p>
+    <p>She didn't answer. She just pointed.</p>
+    <p>He turned back to his own screen.</p>
+    <div class="log">
+      <span class="k">Timestamp:</span> 29 June 2026, 09:45:12 IST<br>
+      <span class="k">Service:</span> Calendar<br>
+      <span class="k">Operation:</span> Event Created<br>
+      <span class="k">Title:</span> Architecture Review<br>
+      <span class="k">Organizer:</span> vikram.sen<br>
+      <span class="k">Participants:</span> 17<br>
+      <span class="k">Replication Status:</span> <span class="pending">Pending</span>
+    </div>
+    <p>Arjun read it twice.</p>
+    <p>"That's tomorrow's architecture review," he said quietly.</p>
+    <p>"It hasn't been scheduled yet," Maya said.</p>
+    <p>He opened his calendar anyway. Monday morning showed a stand-up, a vendor call and a block he had labelled <em>Think</em> that he would almost certainly lose to someone else's emergency.</p>
+    <p>No architecture review. No invitation, no placeholder, nothing at all.</p>
+    <p>"Vikram Sen," Maya said. "Director of Engineering. Since when does Vikram schedule his own meetings?"</p>
+    <p>"He doesn't. His assistant does."</p>
+    <p>"On a Monday morning. For fifteen minutes before it starts."</p>
+    <p>Arjun didn't reply. He was watching the space below the new record, the way you watch a door after hearing footsteps behind it.</p>
+    <p>A second line appeared.</p>
+    <div class="log">
+      <span class="k">Timestamp:</span> 29 June 2026, 10:30:00 IST<br>
+      <span class="k">Service:</span> Calendar<br>
+      <span class="k">Operation:</span> Event Updated<br>
+      <span class="k">Status:</span> <span class="pending">Interrupted</span><br>
+      <span class="k">Replication Status:</span> <span class="pending">Pending</span>
+    </div>
+    <p>That was all. There was no reason, no note and no extra detail. Just one word.</p>
+    <p>Interrupted.</p>
+    <p>Maya slowly sat back from her camera. When she spoke, her voice had lost its usual edge.</p>
+    <p>"I don't know what this is," she said. "But tomorrow, at ten thirty, something interrupts that meeting."</p>
+
+    <p class="beat">The call ended a few minutes later. Neither of them had found an explanation. They had found only another impossible fact, and an agreement to meet at the office at seven the next morning, before anyone else arrived.</p>
+    <p>Arjun sat alone in the quiet apartment. The dosas had gone cold. The rain had softened to a mist that blurred the city into watercolor.</p>
+    <p>He looked at the number again.</p>
+    <p><em>Participants: 17.</em></p>
+    <p>For six years he had been invited to every architecture review Vikram Sen had ever held. He knew the usual faces by heart: the platform leads, the security architects, the two product managers who always arrived late with the best questions.</p>
+    <p>He counted them on his fingers, the way he had counted his tests that morning.</p>
+    <p>Sixteen.</p>
+    <p>Seventeen, if he included himself.</p>
+  </div>
+  <div class="end">END OF CHAPTER 2</div>
+</article>
+
+<nav class="pager">
+  <a href="chapter-1.html"><span class="small">Previous</span>← Chapter 1: Sunday Morning</a>
+  <span style="text-align:right"><span class="small">Next</span>Chapter 3: The Warning (coming soon)</span>
+</nav>
+
+<footer>© 2026 WittyVibe Studios · A work of fiction.</footer>
+</body>
+</html>
