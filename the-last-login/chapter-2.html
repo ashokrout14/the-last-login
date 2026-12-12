@@ -25,38 +25,32 @@
   <p class="epigraph">Facts don't become less true because they're impossible.</p>
   <div class="dayline">DAY 1 · SUNDAY, 28 JUNE 2026</div>
 
-  <svg class="banner" viewBox="0 0 680 220" role="img" aria-label="A video call with two people, and an audit log line glowing amber between them">
-    <defs>
-      <linearGradient id="c2bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2130"/><stop offset="1" stop-color="#12151b"/></linearGradient>
-      <radialGradient id="c2glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e3a840" stop-opacity=".25"/><stop offset="1" stop-color="#e3a840" stop-opacity="0"/></radialGradient>
-    </defs>
-    <rect width="680" height="220" fill="url(#c2bg)"/>
-    <rect x="40" y="28" width="600" height="164" rx="12" fill="#0f1218" stroke="#2a313c"/>
-    <circle cx="58" cy="44" r="4" fill="#2c323c"/><circle cx="72" cy="44" r="4" fill="#2c323c"/><circle cx="86" cy="44" r="4" fill="#2c323c"/>
-    <text x="340" y="48" text-anchor="middle" font-family="Consolas, monospace" font-size="10" fill="#5b6370">Teams · Arjun Mehra, Maya Kapoor · 08:41</text>
-    <!-- left tile: Arjun -->
-    <rect x="56" y="60" width="180" height="116" rx="8" fill="#171c24"/>
-    <circle cx="146" cy="104" r="20" fill="#232a35"/><path d="M106 176c0-28 18-40 40-40s40 12 40 40z" fill="#232a35"/>
-    <g fill="none" stroke="#e3a840" stroke-width="1.2" opacity=".7"><rect x="134" y="99" width="10" height="7" rx="2"/><rect x="148" y="99" width="10" height="7" rx="2"/></g>
-    <text x="64" y="170" font-family="Consolas, monospace" font-size="9" fill="#8a919c">Arjun</text>
-    <!-- right tile: Maya -->
-    <rect x="444" y="60" width="180" height="116" rx="8" fill="#171c24"/>
-    <circle cx="534" cy="78" r="9" fill="#232a35"/>
-    <circle cx="534" cy="104" r="20" fill="#232a35"/><path d="M494 176c0-28 18-40 40-40s40 12 40 40z" fill="#232a35"/>
-    <text x="452" y="170" font-family="Consolas, monospace" font-size="9" fill="#8a919c">Maya</text>
-    <!-- shared log -->
-    <ellipse cx="340" cy="118" rx="110" ry="50" fill="url(#c2glow)"/>
-    <rect x="252" y="66" width="176" height="104" rx="6" fill="#12161c" stroke="#242932"/>
-    <g font-family="Consolas, monospace" font-size="7.5" fill="#4b5462">
-      <text x="260" y="82">06-28 06:24 svc.health OK</text>
-      <text x="260" y="96">06-29 10:14 arjun.mehra</text>
-      <text x="260" y="110">prev_session S-4E91C8A2</text>
-    </g>
-    <rect x="256" y="118" width="168" height="12" fill="#e3a840" fill-opacity=".12"/>
-    <text x="260" y="127" font-family="Consolas, monospace" font-size="7.5" fill="#e3a840">06-29 09:45 calendar.create</text>
-    <text x="260" y="143" font-family="Consolas, monospace" font-size="7.5" fill="#e3a840" class="blink">06-29 10:30 status=INTERRUPTED</text>
-    <text x="260" y="158" font-family="Consolas, monospace" font-size="7.5" fill="#4b5462">replication=PENDING</text>
-  </svg>
+  <figure class="call" role="img" aria-label="A video call between Arjun and Maya. Arjun is sharing his screen, showing an audit log with two new records dated tomorrow.">
+    <div class="call-top"><span class="title">Quick look — audit log</span><span class="timer">00:23:41</span><span class="pill"><i></i>Arjun is presenting</span></div>
+    <div class="call-body">
+      <div class="share">
+        <div class="bar"><b>audit-log</b> · prod · ap-south-1</div>
+        <div class="log">
+          <div>06-28 06:19:07 svc.deploy role.assume <span class="ok">OK</span></div>
+          <div>06-28 06:24:55 svc.health api.call &nbsp;&nbsp;&nbsp; <span class="ok">OK</span></div>
+          <div class="hot">06-29 10:14:32 arjun.mehra login OK prev=S-4E91C8A2</div>
+          <div class="hot new">06-29 09:45:12 calendar.create Arch Review · vikram.sen · 17</div>
+          <div class="hot new2">06-29 10:30:00 calendar.update status=INTERRUPTED</div>
+          <div>replication=PENDING</div>
+        </div>
+        <span class="tag">Arjun Mehra's screen</span>
+      </div>
+      <div class="tiles2">
+        <div class="vt speaking"><img src="img/maya.jpg" alt=""><span class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Maya Kapoor</span></div>
+        <div class="vt self"><img src="img/arjun.jpg" alt=""><span class="nm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Arjun Mehra</span></div>
+      </div>
+    </div>
+    <div class="call-ctrl">
+      <span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><span class="cb on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 14V8M9 11l3-3 3 3M8 21h8"/></svg></span><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5s1.3 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01"/></svg></span>
+      <span class="cb sep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5 6.5-5s5.7 1.5 6.5 5M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.5 5"/></svg></span><span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+      <span class="cb leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c5-5 13-5 18 0l-2.5 2.5-3-1.5v-2.5c-2.5-1-4.5-1-7 0V16l-3 1.5z"/></svg>Leave</span>
+    </div>
+  </figure>
 
   <div class="prose">
     <p>The coffee had stained the notebook.</p>
