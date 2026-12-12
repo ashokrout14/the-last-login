@@ -377,3 +377,5 @@ footer { border-top: 1px solid var(--hair); }
   .tiles { grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tile .name { font-size: 12.5px; left: 9px; bottom: 8px; }
 }
+.hero .btn.ghost + .btn.ghost { margin-left: 10px; }
+@media (max-width: 600px) { .hero .btn.ghost + .btn.ghost { margin-left: 0; } }
