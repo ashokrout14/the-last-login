@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 16: fcst · The Last Login</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="../index.html">All stories</a>
+    <a href="index.html">Contents</a>
+    <a href="prologue.html" class="active">Read</a>
+    <a href="case-file.html">Case File</a>
+    <a href="characters.html">Characters</a>
+  </nav>
+</header>
+
+<article class="reader">
+  <div class="kicker">The Last Login · Chapter 16</div>
+  <h1>fcst</h1>
+  <p class="epigraph">Every secret system has a README. Somebody always has to explain it to the next person.</p>
+  <div class="dayline">DAY 8 · SUNDAY, 5 JULY 2026</div>
+
+  <div class="prose">
+    <p>One week.</p>
+    <p>Arjun woke at 6:15 on Sunday morning and lay listening to the rain, which had come back in the night, steady and soft. Exactly a week ago he had sat at the dining table with a cup of coffee and opened the audit logs out of habit. Exactly a week ago he had believed, without ever having had to think about it, that logs recorded the past.</p>
+    <p>He got up, made coffee and did not open any laptop at all.</p>
+    <p>At 9:30 Maya messaged.</p>
+    <p><em>Kaveri's closed on Sundays. Come to mine. Bring Nisha if she wants. Bring food regardless.</em></p>
+    <p class="beat">Nisha didn't come. She had the dinosaur cupcakes to deliver to Koramangala and two cake consultations in the afternoon. At the door she kissed him and said, "Tell Maya I said to be careful. Tell yourself too."</p>
+    <p>Maya's lift was still broken. The sign had acquired a fourth language, Tamil, and a second angry arrow.</p>
+    <p>She opened the door before he knocked. She was in the grey hoodie, hair in a knot, and she had the slightly glassy look of someone who had been awake for a very long time.</p>
+    <p>"You didn't sleep," he said.</p>
+    <p>"I slept. Two hours. Maybe three." She stood aside to let him in. "I found it."</p>
+    <p>"Found what?"</p>
+    <p>"Come and see."</p>
+    <p>Her laptop was on the floor in the middle of the living room, surrounded by a moat of paper: printouts, sticky notes, a diagram drawn on the back of an electricity bill. The broken Pulse watch lay on a saucer like a specimen.</p>
+    <p>She sat cross-legged in front of the screen and he sat beside her.</p>
+    <p>"After you left yesterday," she said, "I kept thinking about the stream. <code>fcst-internal</code>. You said it wasn't in any design document, any architecture diagram, any data catalogue."</p>
+    <p>"It isn't."</p>
+    <p>"Right. But it's a stream. It has to live somewhere. Somebody created it. Somebody pays for the storage. Somebody gets paged when it breaks." She pulled up a window. "So I stopped looking at documentation and started looking at money."</p>
+    <p>On the screen was the company's internal cloud billing system. Every resource at Asterion, every server and database and storage bucket, carried a tag saying which team owned it and which cost centre paid for it. Arjun had helped design the tagging policy. It was one of the dullest things he'd ever done.</p>
+    <p>"Cost centre DSI-T-0447," Maya said. "From the mirror server yesterday. I searched for everything tagged with it."</p>
+    <p>The list was long. Forty-three resources. Databases, compute clusters, storage, a machine-learning training environment that cost more each month than Arjun earned in a year.</p>
+    <p>And, halfway down, a stream.</p>
+    <div class="log"><span class="k">Resource:</span> fcst-internal<br><span class="k">Type:</span> Event stream<br><span class="k">Owner group:</span> dsi-tomorrow<br><span class="k">Cost centre:</span> DSI-T-0447<br><span class="k">Created:</span> 9 November 2022</div>
+    <p>"Tomorrow," Arjun said quietly.</p>
+    <p>"<code>dsi-tomorrow</code>," Maya said. "Data and Insights. Tomorrow."</p>
+    <p class="beat">An owner group was a team. A team had members. Members had permissions. And permissions, at Asterion, were recorded in the same identity system that Arjun himself had helped to build.</p>
+    <p>Maya couldn't see who was in <code>dsi-tomorrow</code>. The membership list was restricted. But she could see which code repositories the group had access to. There were three.</p>
+    <p>Two were locked. Access denied, a red banner, a polite note suggesting she contact the owner.</p>
+    <p>The third was not.</p>
+    <p>"It's a documentation repo," she said. "Someone must have set it to company-wide read access by mistake. Or on purpose, for onboarding, and forgot." She clicked. "It's got one file in it."</p>
+    <p>The file was called <code>README.md</code>. It had been last modified eleven months ago.</p>
+    <p>They read it together, shoulder to shoulder, on the floor of Maya's flat, while the rain fell outside on the neem tree.</p>
+    <div class="note"><p>PROJECT TOMORROW — operational foresight</p><p>Owner: Data &amp; Insights (dsi-tomorrow)</p><p>Status: Production (internal) · Commercial pilot planned</p><p>Tomorrow produces short-horizon forecasts of operational events across Asterion: meetings, access, incidents, staffing, and workforce wellbeing.</p><p>Inputs: calendar metadata, identity and access logs, facilities telemetry, HR systems, Asterion Pulse wellness data (via pulse-ingest mirror).</p><p>Outputs: forecasts are written to the fcst-internal stream with replication=PENDING. The reconciler matches each forecast to observed events and marks it COMPLETE or WITHDRAWN.</p><p>Consumers: Tomorrow dashboards (restricted), Workforce Risk (restricted), commercial pilot (TBD).</p><p>Important: The production audit stream is NOT a consumer of fcst-internal. Forecasts must never appear in audit. If you see forecast records in audit, raise with the Tomorrow on-call immediately.</p></div>
+    <p>Maya read the last paragraph aloud, slowly, as if it were in a language she was still learning.</p>
+    <p>"<em>The production audit stream is not a consumer.</em> <em>Forecasts must never appear in audit.</em>"</p>
+    <p>"Raise with the Tomorrow on-call immediately," Arjun said.</p>
+    <p>"You raised a ticket."</p>
+    <p>"And it was closed in forty-four minutes. <em>Known behaviour.</em>"</p>
+    <p>They looked at each other.</p>
+    <p>"So they designed it never to leak," Maya said. "They wrote it down. In capital letters. <em>Must never appear in audit.</em> And then it did appear in audit. Four hundred and twelve times. For three years."</p>
+    <p>"And when someone noticed, instead of fixing it, they closed the ticket."</p>
+    <p>"So somebody decided to let it leak." Maya pushed her hair back with both hands. "Why? Why would you leave a leak open when your own README says it's an emergency?"</p>
+    <p>Arjun didn't answer. He was reading the line about inputs again. <em>HR systems.</em> <em>Workforce wellbeing.</em> <em>Workforce Risk (restricted).</em></p>
+    <p>He was thinking about a record that said his badge would be deactivated next Friday at six. <em>Employment ended.</em></p>
+    <p>"Because it's useful," he said slowly. "Because somebody's watching who finds it."</p>
+    <p class="beat">They spent the afternoon taking the README apart line by line, the way Arjun would have taken apart a design document in a review.</p>
+    <p><em>Short-horizon forecasts.</em> Hours to days. That matched the four hundred and twelve records. Nothing more than a week ahead.</p>
+    <p><em>The reconciler.</em> So there was a separate piece of software whose only job was to match forecasts with reality and close them. That was what turned Pending into Complete or Withdrawn. It explained the delays, the minutes or hours between an event and the status change. The reconciler had to wait for evidence.</p>
+    <p><em>Workforce wellbeing.</em> Rajiv's heart. Suresh's sleep.</p>
+    <p><em>Commercial pilot planned.</em></p>
+    <p>"That's the one," Maya said. She had circled it on a printout in red. "Nisha said it on Tuesday. <em>Who benefits from knowing tomorrow? Someone who can sell it.</em>"</p>
+    <p>"We don't know what the pilot is."</p>
+    <p>"No. But the README is eleven months old. Whatever was planned then is probably real by now." She tapped the two locked repositories. "And it's in there."</p>
+    <p>Arjun looked at the locked repositories for a long time.</p>
+    <p>"You can't," he said.</p>
+    <p>"I didn't say anything."</p>
+    <p>"You were going to. Maya, you can't request access to those. The moment you do, it gets logged. It goes to the owner for approval. Devika's team will know within minutes that you've found the README. They'll know you're looking."</p>
+    <p>"They probably already know."</p>
+    <p>"They know <em>I'm</em> looking. They've taken my access. They gave me a warning. If they find out you're looking too—"</p>
+    <p>"Then they'll take mine." She shrugged. "And then we'll both be looking from the outside."</p>
+    <p>"Maya."</p>
+    <p>"Arjun." She put down the red pen. "A man nearly died at my feet on Monday. Another one nearly died in a battery room on Thursday, and nobody will ever know. And there's a document that says, in writing, that someone at this company designed a system that reads our hearts every five minutes and is planning to sell it. I'm not going to request access. You're right, that would be stupid." She looked at him steadily. "But I'm not going to stop looking."</p>
+    <p>The rain had stopped. Through the balcony door, the neem tree dripped.</p>
+    <p>On the saucer, the broken watch lay face up. Maya had charged it. Its screen showed a small, cheerful message to an owner who had left the company months ago and would never read it.</p>
+    <p><em>Good afternoon! Your wellness journey continues.</em></p>
+  </div>
+  <div class="end">END OF CHAPTER 16</div>
+</article>
+
+<nav class="pager">
+  <a href="chapter-15.html"><span class="small">Previous</span>← Chapter 15: Technology Never Lies</a>
+  <a href="chapter-17.html" style="text-align:right"><span class="small">Next</span>Chapter 17: Operational Foresight →</a>
+</nav>
+
+<footer>© 2026 WittyVibe Studios · A work of fiction.</footer>
+</body>
+</html>

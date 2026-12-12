@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: Deterministic · The Last Login</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="../index.html">All stories</a>
+    <a href="index.html">Contents</a>
+    <a href="prologue.html" class="active">Read</a>
+    <a href="case-file.html">Case File</a>
+    <a href="characters.html">Characters</a>
+  </nav>
+</header>
+
+<article class="reader">
+  <div class="kicker">The Last Login · Chapter 10</div>
+  <h1>Deterministic</h1>
+  <p class="epigraph">Sometimes the clue is something you built yourself.</p>
+  <div class="dayline">DAY 4–5 · WEDNESDAY NIGHT TO THURSDAY MORNING</div>
+
+  <div class="prose">
+    <p>The question Maya had asked stayed with him all afternoon.</p>
+    <p><em>So what do you think they think that means?</em></p>
+    <p>He worked on the capacity plan, because Vikram had asked him to and because it was easier than thinking. He built a spreadsheet of regions and growth curves. He wrote three paragraphs about the September launch. He answered four emails and joined a call about database licences.</p>
+    <p>But under all of it, like a song stuck in his head, was one line.</p>
+    <div class="log"><span class="k">Previous Session:</span> S-4E91C8A2</div>
+    <p>Every forecast in three years had been resolved. Every one except his. His login was overdue, and the system hadn't given up on it.</p>
+    <p>Why not?</p>
+    <p class="beat">He found the answer at 1:15 in the morning, sitting on the bathroom floor so the light wouldn't wake Nisha.</p>
+    <p>He hadn't meant to find it. He'd been lying in bed, half asleep, thinking about nothing, when an old memory surfaced out of nowhere. A whiteboard. A conference room called Tungabhadra. A design review in the monsoon of 2019, and himself at the front of the room, younger and more certain, drawing boxes.</p>
+    <p><em>Session identifiers</em>, he'd written at the top of the board.</p>
+    <p>He sat up in bed. Then, quietly, he got up and took his phone into the bathroom.</p>
+    <p>In 2019 Asterion had had a problem. When something went wrong in production, nobody could easily trace which device a user had been on, or which session had come before which. Session IDs were random strings. They told you nothing. Every investigation turned into hours of cross-referencing.</p>
+    <p>So Arjun had proposed a fix. Instead of random session IDs, each one would be generated from three ingredients: the user, the registered device, and a counter that went up by one every time that device started a new session. Hash them together and take the first eight characters. The result looked random to a human. But any engineer with the right inputs could calculate it. And, more importantly, any engineer could calculate the <em>next</em> one.</p>
+    <p>It had made investigations dramatically faster. He'd won a small internal award for it. There was a glass trophy somewhere in a box in the storeroom.</p>
+    <p>He had completely forgotten.</p>
+    <p>He opened the internal documentation on his phone and found the design note. His own name was at the top. <em>Deterministic Session Identifiers, v1.2. Author: A. Mehra.</em> The formula was all there, in his own careful prose.</p>
+    <p>His hands were not quite steady.</p>
+    <p>He looked up his own registered devices. There were three. His office desktop. The spare laptop he'd borrowed from IT on Monday. And his home laptop, the one in the cupboard, registered in 2022.</p>
+    <p>He looked up the counter for the home laptop. It was the last value logged, from his final session the previous Friday. Then, with the calculator on his phone and the formula from his own design note, sitting on the cold bathroom tiles at half past one in the morning, he worked out what the next session ID from that laptop would be.</p>
+    <p>He did it twice, to be sure.</p>
+    <div class="log">S-4E91C8A2</div>
+    <p>He sat very still.</p>
+    <p>From the bedroom he could hear the ceiling fan turning and, beneath it, Nisha's slow breathing.</p>
+    <p>The previous session in the forecast wasn't some random string. It wasn't a ghost. It was simply the <em>next</em> session his home laptop would create, the very next time he opened it and logged in.</p>
+    <p>And the forecast login at 10:14:32 was the session <em>after</em> that one.</p>
+    <p>Chapter One and Chapter Two, Maya had called them. A book with a missing first chapter.</p>
+    <p>The first chapter wasn't missing. It just hadn't been written yet. And the only person who could write it was him.</p>
+    <p class="beat">"That's <em>elegant</em>," Maya said, at 7:30 the next morning in Kaveri. She said it the way some people say <em>that's horrible</em>. "That's genuinely elegant. I hate it."</p>
+    <p>"I designed it."</p>
+    <p>"I know. I read the note last night after your message." She had printed it out. She had printed it out and highlighted it in three colours. "It's a good design. It's a really good design. It just means that anyone who knows the formula can predict any user's next session on any device."</p>
+    <p>"It was for investigations. Nobody imagined someone would use it to—" He stopped.</p>
+    <p>"To write it down before it happens," Maya finished.</p>
+    <p>"Yes."</p>
+    <p>She put the printout down. "So let me make sure I've got this. The forecast thinks you'll log in from home. It knows your home laptop. It knows the counter. It calculates your next session, puts it in as the <em>previous</em> session, then predicts a second login after that. 10:14:32. On Monday."</p>
+    <p>"Yes."</p>
+    <p>"But on Monday you were in Godavari, and your laptop was behind the blankets."</p>
+    <p>"Yes."</p>
+    <p>"So the forecast was wrong about when." Maya leaned back. "But it's not wrong about <em>what</em>. As far as the system's concerned, sooner or later you'll open that laptop. When you do, it creates S-4E91C8A2. And then the next login completes the chain."</p>
+    <p>"That's why it isn't Withdrawn," Arjun said. "Every other forecast that failed was contradicted by something. The meeting was cancelled. The person went on leave. Nothing has contradicted mine. I just haven't done it <em>yet</em>."</p>
+    <p>"So it waits."</p>
+    <p>"It waits."</p>
+    <p>Maya looked out of the glass wall at the corridor, where the office was waking up. People with coffee. People with laptops. People with Pulse watches glowing on their wrists, counting.</p>
+    <p>"Then don't," she said. "Don't ever open it. Buy a new laptop. Register a new device. Never let that chain complete."</p>
+    <p>"I've thought about that."</p>
+    <p>"And?"</p>
+    <p>He was quiet for a moment.</p>
+    <p>"Everything I've built in that account is tied to that device," he said. "My signing keys. My production credentials. The hardware key that lets me approve emergency changes. If I ever need to do something that only a principal architect can do, something big, the system will only accept it from a registered device with full trust. The office desktop doesn't have it. The spare laptop doesn't have it. Only one machine does."</p>
+    <p>"The one in the cupboard."</p>
+    <p>"The one in the cupboard."</p>
+    <p>Maya studied him. "Why would you need to do something big?"</p>
+    <p>He didn't answer. He didn't know the answer yet. He only knew, with an engineer's instinct for systems, that a door you've locked is still a door. Sooner or later, somebody needs to walk through it.</p>
+    <p>"Write it down," Maya said. "Whatever you're thinking. Write it down."</p>
+    <p>He opened the notebook.</p>
+    <p><em>17. S-4E91C8A2 is the next session from my home laptop. I designed the formula (2019).</em></p>
+    <p><em>18. The forecast login is the session after that. It can only complete if I use that laptop.</em></p>
+    <p><em>19. The home laptop is the only device with full trust on my account.</em></p>
+    <p>He looked at the last line for a long time. Then, underneath, he wrote something that wasn't a fact.</p>
+    <p><em>It isn't predicting what I'll do on Monday. It's predicting what I'll do eventually.</em></p>
+    <p>Maya read it over his shoulder.</p>
+    <p>"That's a theory," she said.</p>
+    <p>"I know."</p>
+    <p>"You don't write theories."</p>
+    <p>"I know." He closed the notebook. "I'm making an exception."</p>
+  </div>
+  <div class="end">END OF CHAPTER 10</div>
+</article>
+
+<nav class="pager">
+  <a href="chapter-9.html"><span class="small">Previous</span>← Chapter 9: Nine</a>
+  <a href="chapter-11.html" style="text-align:right"><span class="small">Next</span>Chapter 11: Small Things →</a>
+</nav>
+
+<footer>© 2026 WittyVibe Studios · A work of fiction.</footer>
+</body>
+</html>

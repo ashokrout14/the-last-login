@@ -42,7 +42,7 @@
     <button class="tile" data-id="maya" aria-pressed="false"><img src="img/maya.jpg" alt="" loading="lazy"><span class="name"><small>Colleague</small>Maya Kapoor</span></button>
     <button class="tile" data-id="vikram" aria-pressed="false"><img src="img/vikram.jpg" alt="" loading="lazy"><span class="name"><small>Director</small>Vikram Sen</span></button>
     <button class="tile" data-id="rajiv" aria-pressed="false"><img src="img/rajiv.jpg" alt="" loading="lazy"><span class="name"><small>Platform lead</small>Rajiv Iyer</span></button>
-    <div class="tile locked" aria-label="Locked character, revealing soon"><span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="name"><small>Access denied</small>Revealing soon</span></div>
+    <button class="tile" data-id="devika" aria-pressed="false"><img src="img/devika.jpg" alt="" loading="lazy"><span class="name"><small>SVP</small>Devika Rao</span></button>
   </div>
 
   <h2 class="sec">Places &amp; organisations</h2>
@@ -76,6 +76,10 @@ const CAST = {
     quote: "I'm breathing, yaar. I'm breathing all the time.", chips: ["Funny", "Loyal to his team", "Ignores his watch"],
     bio: "Forty-six, runs Asterion's platform team and can turn any tense meeting into a tolerable one. His Pulse watch has been nagging him for weeks. He assumed it was broken.",
     facts: [["Asterion Systems", "Works at"], ["Platform team", "Leads"], ["Chapter 4", "First appears"]] },
+  devika: { role: "SVP, Data & Insights", name: "Devika Rao", accent: "#b48ad8", glow: "rgba(180,138,216,.18)",
+    quote: "We value curiosity, Arjun. Directed curiosity.", chips: ["Composed", "Precise", "Never raises her voice"],
+    bio: "Runs Data & Insights, the department behind Data Governance. Calm in every room she enters, and very hard to read. She seems to know a great deal about Arjun.",
+    facts: [["Asterion Systems", "Works at"], ["Data & Insights", "Leads"], ["Chapter 13", "First appears"]] },
 };
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function show(id) {
