@@ -182,8 +182,25 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
 .drawer .btoc a.cur{background:rgba(227,168,64,.1)}
 .drawer .btoc .tn,.drawer .btoc .pg{color:var(--mutedui)}
 .drawer .btoc li.act{color:var(--amber)}
-.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);background:rgba(19,22,27,.92);border:1px solid var(--line);color:var(--text);
-  font-size:13px;padding:8px 14px;border-radius:999px;z-index:20;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+.coach{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,6,8,.72)}
+.coach.hide{opacity:0;transition:opacity .25s}
+.coach[hidden]{display:none}
+.coach-card{width:min(340px,100%);background:var(--bar);border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.coach-card h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:16px 0 8px;color:var(--text)}
+.coach-card p{margin:0 0 6px;font-size:14.5px;line-height:1.5;color:var(--mutedui)}
+.coach-card p b{color:var(--text);font-weight:600}
+.coach-card button{margin-top:16px;width:100%;height:44px;border-radius:10px;background:var(--amber);color:#17120a;font-weight:600;font-size:15px}
+.coach .touch,.coach .mouse{display:none}
+body.is-touch .coach .touch,body:not(.is-touch) .coach .mouse{display:block}
+.demo{position:relative;width:150px;height:96px;margin:0 auto}
+.demo .pg{position:absolute;top:8px;width:62px;height:80px;border-radius:4px;background:#f4ecdc}
+.demo .pg.l{left:12px;border-radius:4px 0 0 4px}.demo .pg.r{left:76px;border-radius:0 4px 4px 0}
+.demo .pg i{display:block;height:3px;margin:9px 8px 0;background:#cdbfa3;border-radius:2px}
+.demo .pg.r.turn2{transform-origin:left center;animation:demoTurn 2.4s ease-in-out infinite;background:#ece2cc}
+.demo .finger{position:absolute;top:44px;left:118px;width:22px;height:22px;border-radius:50%;background:rgba(227,168,64,.85);box-shadow:0 0 0 6px rgba(227,168,64,.25);animation:demoFinger 2.4s ease-in-out infinite}
+@keyframes demoFinger{0%,15%{transform:translateX(0);opacity:0}25%{opacity:1}60%{transform:translateX(-78px);opacity:1}75%,100%{transform:translateX(-78px);opacity:0}}
+@keyframes demoTurn{0%,25%{transform:perspective(300px) rotateY(0)}60%,100%{transform:perspective(300px) rotateY(-180deg)}}
+@media (prefers-reduced-motion:reduce){.demo .finger,.demo .pg.r.turn2{animation:none}}
 @media (max-width:640px){.prose p{text-align:left}.top .back span{display:none}.bottom{gap:8px;padding:0 10px}.bottom .lbl{min-width:0;font-size:11px}#pgTxt{display:none}.bottom input[type=range]{min-width:40px}.tools button{padding:0 7px}}
 @media (prefers-reduced-motion:reduce){.slide{animation:none}}
 </style>
@@ -2602,7 +2619,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     <div class="head" id="headL"></div><div class="head" id="headR"></div>
     <div class="foot" id="footL"></div><div class="foot" id="footR"></div>
   </div>
-  <div class="hint" id="hint">Use ← → keys, tap the page edges or swipe to turn pages</div>
+
 </main>
 
 <footer class="bottom">
@@ -2611,6 +2628,23 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
   <span class="lbl"><label class="pgbox" title="Type a page number and press Enter">p.<input id="pgIn" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Go to page number" autocomplete="off" placeholder="–"></label><span id="pgOf"></span><span id="pgTxt"></span></span>
   <button class="nav" id="nextBtn" aria-label="Next page">›</button>
 </footer>
+
+<div class="coach" id="coach" hidden role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+  <div class="coach-card">
+    <div class="demo" aria-hidden="true">
+      <div class="pg l"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pg r"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pg r turn2"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="finger"></div>
+    </div>
+    <h4 id="coachTitle">Read it like a book</h4>
+    <p class="touch"><b>Swipe left</b> to turn the page, <b>swipe right</b> to go back.</p>
+    <p class="touch">You can also tap the right or left edge of the page.</p>
+    <p class="mouse"><b>Press → or click the right page</b> to turn the page.</p>
+    <p class="mouse">Press ← or click the left page to go back.</p>
+    <button id="coachOk">Start reading</button>
+  </div>
+</div>
 
 <div class="drawer" id="drawer">
   <div class="scrim" data-close></div>
@@ -2841,6 +2875,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
   $("slider").onchange = e => gotoGlobal(+e.target.value);
   addEventListener("keydown", e => {
     if (e.target.tagName === "INPUT") return;
+    if (!$("coach").hidden) { if (["Escape", "Enter", " ", "ArrowRight", "ArrowLeft"].includes(e.key)) { e.preventDefault(); window.__closeCoach(); } return; }
     if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); next(); }
     else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); prev(); }
     else if (e.key === "Home") { e.preventDefault(); goto(secs[0].id, 0); }
@@ -2884,7 +2919,22 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
   else if (store.s && secs.some(s => s.id === store.s)) { S = secs.findIndex(s => s.id === store.s); startFrac = store.f; }
   const go = () => layout(startFrac);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
-  if (!store.s) setTimeout(() => { $("hint").style.opacity = 0; }, 4500); else $("hint").remove();
+  // one-time guide (shared by every WittyVibe book on this device)
+  document.body.classList.toggle("is-touch", matchMedia("(pointer: coarse)").matches || "ontouchstart" in window);
+  let coached = false;
+  try { coached = localStorage.getItem("wv-reader-guide") === "1"; } catch (e) {}
+  function closeCoach() {
+    const c = $("coach"); if (c.hidden) return;
+    try { localStorage.setItem("wv-reader-guide", "1"); } catch (e) {}
+    c.classList.add("hide"); setTimeout(() => { c.hidden = true; }, 260);
+  }
+  if (!coached) {
+    const c = $("coach"); c.hidden = false;
+    $("coachOk").onclick = closeCoach;
+    c.addEventListener("click", e => { if (e.target === c) closeCoach(); });
+    $("coachOk").focus();
+  }
+  window.__closeCoach = closeCoach;
 })();
 </script>
 </body>
