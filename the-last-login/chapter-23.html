@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 23: Lineage · The Last Login</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="../index.html">All stories</a>
+    <a href="index.html">Contents</a>
+    <a href="prologue.html" class="active">Read</a>
+    <a href="case-file.html">Case File</a>
+    <a href="characters.html">Characters</a>
+  </nav>
+</header>
+
+<article class="reader">
+  <div class="kicker">The Last Login · Chapter 23</div>
+  <h1>Lineage</h1>
+  <p class="epigraph">Every piece of data has a family tree. Follow it far enough and you meet the parents.</p>
+  <div class="dayline">DAY 12 · THURSDAY, 9 JULY 2026</div>
+
+  <div class="prose">
+    <p>Data has lineage.</p>
+    <p>It was one of the first things Arjun had learned at Asterion, fifteen years ago, from an old architect called Mr Raghavan who wore a tie every day and kept a slide rule on his desk for sentimental reasons. <em>Every number in this company</em>, Mr Raghavan had said, <em>came from somewhere. It was copied, transformed, joined, filtered, copied again. If you want to understand a number, don't stare at it. Walk backwards. Find its parents. Then find theirs.</em></p>
+    <p>On Thursday morning, Arjun walked backwards.</p>
+    <p class="beat">He couldn't touch the audit archive any more. Devika had made sure of that. But the audit archive wasn't where the answer was. The answer was in the plumbing: the platform layer that moved data from one place to another. And the platform layer was defined in code, and the code lived in repositories that every engineer at Asterion could read.</p>
+    <p>That had been another of his own design principles, years ago. <em>Infrastructure should be readable by everyone. Secrets make systems fragile.</em></p>
+    <p>He had been right. He hadn't imagined it would ever be used like this.</p>
+    <p>He started at the end. The audit stream. Every stream at Asterion was fed by <em>replication rules</em>, small configuration files that said, in effect, <em>copy from here to there</em>. There were hundreds of them, in a repository called <code>platform-infra</code>, in a folder called <code>replication</code>.</p>
+    <p>He searched every rule for one that wrote to the audit stream.</p>
+    <p>There were nine. Eight of them he recognised immediately. Login events from the identity service. File access from storage. Configuration changes from the deployment pipeline. Badge events from physical security. Each one was documented, reviewed and approved. Several of them he had approved himself.</p>
+    <p>The ninth was called <code>audit-sync.rules</code>.</p>
+    <p>He opened it.</p>
+    <div class="log">// TEMPORARY — remove after migration<br>replicate "fcst-internal" -&gt; "audit" {<br>match = "*"<br>mode  = "mirror"<br>}</div>
+    <p>Five lines. One of them a comment.</p>
+    <p>He read it four times. Then he sat back in his chair and looked at the ceiling of the sixth floor for a while, at the air-conditioning vents and the sprinkler heads and the small dark dome of a security camera.</p>
+    <p>That was it. That was the whole thing.</p>
+    <p>Not a hack. Not a conspiracy. Not some clever piece of malicious code. Four lines of ordinary configuration, the kind any platform engineer could write in their sleep, telling the system to copy <em>everything</em> from the forecast stream into the audit log, forever.</p>
+    <p><em>Temporary.</em></p>
+    <p class="beat">He walked backwards again.</p>
+    <p>Every file in the repository had a history. Every change to it had been recorded as a <em>commit</em>, with a message, a date and an author. He opened the history of <code>audit-sync.rules</code>.</p>
+    <p>There was exactly one entry.</p>
+    <div class="log"><span class="k">Commit:</span> 3f9a2c1<br><span class="k">Branch:</span> migration/final<br><span class="k">Date:</span> 14 March 2023, 02:47 IST<br><span class="k">Author:</span> svc.migration<br><span class="k">Message:</span> sync log streams for migration</div>
+    <p>Fourteenth of March, 2023. The same date as the oldest forecast in the audit log. The day the leak began.</p>
+    <p>Two forty-seven in the morning.</p>
+    <p>And the author wasn't a person.</p>
+    <p><em>svc.migration</em> was a shared service account. He remembered it now: it had been created for the great platform migration of early 2023, when Asterion had moved its entire logging infrastructure from old data centres to new ones over four exhausting months. Dozens of engineers had used that account. It had been the only way to make changes fast enough during the cutover weekends, when normal approvals would have taken days. Everyone had known the password. It had been written on a whiteboard in the war room.</p>
+    <p>He checked. The account had been disabled in June 2023, when the migration ended. Whoever had used it that night had left no name.</p>
+    <p>He wrote in the notebook.</p>
+    <p><em>31. The leak: replication/audit-sync.rules. 4 lines. Mirrors fcst-internal → audit. Comment: "TEMPORARY — remove after migration".</em></p>
+    <p><em>32. Commit 3f9a2c1, branch migration/final, 14 Mar 2023, 02:47. Author: svc.migration (shared account, ~40 users, disabled Jun 2023).</em></p>
+    <p><em>33. Never reviewed. Never removed.</em></p>
+    <p>He looked at the time. 02:47.</p>
+    <p>Something stirred at the back of his mind again. The faint, far-away thing. A name at a party. Closer this time. He could almost see its shape.</p>
+    <p>Then it slipped away.</p>
+    <p class="beat">He called Maya from the car park.</p>
+    <p>She answered on the first ring. She sounded different: looser, almost lighter, the voice of someone who no longer had to whisper in meeting rooms.</p>
+    <p>"I found it," he said.</p>
+    <p>"The rule?"</p>
+    <p>"The rule."</p>
+    <p>He read it to her. All five lines. There was a long silence on the other end.</p>
+    <p>"That's it?" she said finally. "That's the whole thing? <em>Copy everything, mirror mode, temporary</em>?"</p>
+    <p>"That's it."</p>
+    <p>"Three years. Four hundred and twelve forecasts. Rajiv. Suresh. Me. Because somebody at quarter to three in the morning couldn't be bothered to find out what a stream was before they copied it." Maya laughed, a little wildly. "Arjun, that's the most <em>ordinary</em> thing I've ever heard."</p>
+    <p>"I know."</p>
+    <p>"It's so ordinary it's almost funny."</p>
+    <p>"I know."</p>
+    <p>"Who wrote it?"</p>
+    <p>"Nobody. svc.migration. The shared account."</p>
+    <p>"Of course." She was quiet for a moment. "The war room. The migration. You were on that, weren't you? Early 2023? I was still in the Pune office then."</p>
+    <p>"Everyone was on it. Half the platform team. Half of architecture. Rajiv ran the cutover weekends."</p>
+    <p>"Then ask Rajiv," Maya said. "He'll remember who was there that night. He remembers everything that ever happened to him, usually as a story about how hard he worked."</p>
+    <p class="beat">Rajiv, it turned out, remembered.</p>
+    <p>"<em>Fourteenth of March</em>?" he said on the phone, an hour later, from his sofa in HSR Layout. "That was the last cutover. The big one. The logging stack. We'd been at it since Saturday morning. Thirty-something hours. It was a nightmare, yaar. Everything that could go wrong went wrong."</p>
+    <p>"Who was in the war room at quarter to three?"</p>
+    <p>"Who <em>wasn't</em>?" Rajiv laughed and then groaned, holding his ribs, Arjun imagined. "Maybe a dozen of us. Most were asleep by then. I was asleep. I know I was asleep, because I woke up at five and someone had put a pizza box on my head." A pause. "There was one guy still working when I dozed off. Typing away. Kept saying <em>one more thing, one more thing</em>. Fixed the last sync problem, apparently. Everything went green about three. We all went home."</p>
+    <p>"Who was he?"</p>
+    <p>"I honestly don't remember. I was dead on my feet. I just remember the back of a head and a laptop and someone saying <em>one more thing</em>." Rajiv paused again. "Somebody posted a photo in the war room chat. Early in the morning. Of all of us asleep. Everyone was furious. It's probably still there."</p>
+    <p>"Is the chat still there?"</p>
+    <p>"Everything is still there," Rajiv said. "That's the problem with this company. Nothing is ever deleted. It's just forgotten."</p>
+    <p>He paused.</p>
+    <p>"You know who'd know?" he said. "Whoever finished that sync. That rule. You should ask <em>them</em>."</p>
+    <p>Arjun didn't answer. He was sitting in his car in the Asterion car park with the engine off, looking at the commit in his notebook.</p>
+    <p><em>02:47.</em></p>
+    <p>The faint thing at the back of his mind came a little closer. He held very still, the way you hold still when a bird lands near you.</p>
+    <p>It didn't come any closer.</p>
+    <p>But this time, it didn't go away either.</p>
+  </div>
+  <div class="end">END OF CHAPTER 23</div>
+</article>
+
+<nav class="pager">
+  <a href="chapter-22.html"><span class="small">Previous</span>← Chapter 22: The Watch</a>
+  <a href="chapter-24.html" style="text-align:right"><span class="small">Next</span>Chapter 24: The War Room →</a>
+</nav>
+
+<footer>© 2026 WittyVibe Studios · A work of fiction.</footer>
+</body>
+</html>

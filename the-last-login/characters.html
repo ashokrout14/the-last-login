@@ -43,6 +43,7 @@
     <button class="tile" data-id="vikram" aria-pressed="false"><img src="img/vikram.jpg" alt="" loading="lazy"><span class="name"><small>Director</small>Vikram Sen</span></button>
     <button class="tile" data-id="rajiv" aria-pressed="false"><img src="img/rajiv.jpg" alt="" loading="lazy"><span class="name"><small>Platform lead</small>Rajiv Iyer</span></button>
     <button class="tile" data-id="devika" aria-pressed="false"><img src="img/devika.jpg" alt="" loading="lazy"><span class="name"><small>SVP</small>Devika Rao</span></button>
+    <button class="tile" data-id="farah" aria-pressed="false"><img src="img/farah.jpg" alt="" loading="lazy"><span class="name"><small>Journalist</small>Farah Siddiqui</span></button>
   </div>
 
   <h2 class="sec">Places &amp; organisations</h2>
@@ -80,6 +81,10 @@ const CAST = {
     quote: "We value curiosity, Arjun. Directed curiosity.", chips: ["Composed", "Precise", "Never raises her voice"],
     bio: "Runs Data & Insights, the department behind Data Governance. Calm in every room she enters, and very hard to read. She seems to know a great deal about Arjun.",
     facts: [["Asterion Systems", "Works at"], ["Data & Insights", "Leads"], ["Chapter 13", "First appears"]] },
+  farah: { role: "Journalist, The Ledger", name: "Farah Siddiqui", accent: "#d8b45a", glow: "rgba(216,180,90,.18)",
+    quote: "Bring me documents, not feelings.", chips: ["Persistent", "Careful", "Protects her sources"],
+    bio: "Investigative reporter at The Ledger, a Bengaluru tech publication. She has spent two years writing about workplace surveillance and has heard every excuse.",
+    facts: [["Bengaluru", "Based in"], ["The Ledger", "Writes for"], ["Chapter 25", "First appears"]] },
 };
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function show(id) {

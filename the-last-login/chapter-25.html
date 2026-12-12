@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 25: Complete · The Last Login</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="../index.html">All stories</a>
+    <a href="index.html">Contents</a>
+    <a href="prologue.html" class="active">Read</a>
+    <a href="case-file.html">Case File</a>
+    <a href="characters.html">Characters</a>
+  </nav>
+</header>
+
+<article class="reader">
+  <div class="kicker">The Last Login · Chapter 25</div>
+  <h1>Complete</h1>
+  <p class="epigraph">A photograph can be called a fake. A signature can't.</p>
+  <div class="dayline">DAY 12 · THURSDAY, 9 JULY 2026 · NIGHT</div>
+
+  <div class="prose">
+    <p>Farah Siddiqui arrived at Maya's flat at 9:30, carrying a canvas tote bag, a flask of black coffee and an expression of polite disbelief that she had clearly been wearing, on and off, for most of her career.</p>
+    <p>She was perhaps thirty-five. Shoulder-length wavy hair tucked behind one ear. Round tortoiseshell glasses. A mustard kurta under a faded denim jacket. She climbed the three flights of stairs without complaint, read the four-language sign about the lift with interest, and shook Arjun's hand firmly.</p>
+    <p>"Maya says you're the most careful person she's ever met," she said. "I hope that's true. Most people who call me aren't."</p>
+    <p>"I try to be."</p>
+    <p>"Good. Then you'll understand my first rule." She sat down on the floor, uninvited, among the stacks of books, and took out a notebook of her own. It was, Arjun noticed, almost exactly like his. "Bring me documents, not feelings. I've had two years of people telling me their company is spying on them. Most of them are right. Almost none of them can prove it."</p>
+    <p class="beat">Farah wrote for <em>The Ledger</em>, a small, stubborn, reader-funded publication in Bengaluru that covered the technology industry the way other newspapers covered politics. Maya had known her for years. They had been at college together, briefly, before Farah dropped out of computer science to study journalism, <em>because</em>, as she put it, <em>someone has to read the terms and conditions</em>.</p>
+    <p>She had written about workplace surveillance for two years. Keystroke monitoring. Productivity scoring. A delivery company that docked drivers' pay based on how often they stopped. She had been sued twice and won twice.</p>
+    <p>She listened to everything.</p>
+    <p>She listened to Arjun's account, from the first Sunday to the photograph in the war room chat. She read his notebook, page by page, without comment. She looked at every one of Maya's photographs: the README, the deck, the Legal note with its one-line reply, the screenshots of the forecasts. She read Rajiv's PDF twice, and on the second reading she stopped at page nine for a long time.</p>
+    <p>Then she took off her glasses, rubbed her eyes and put them back on.</p>
+    <p>"Okay," she said. "This is real. I believe you. That's not the problem."</p>
+    <p>"What's the problem?" Maya asked.</p>
+    <p>"The problem is that <em>I</em> believe you, and I'm not who matters." Farah tapped the photographs. "These are pictures of a screen, taken with a personal phone, by an employee who was fired yesterday for taking them. The first thing Asterion's lawyers will say is that they're fabricated. Edited. Taken out of context. A disgruntled employee with a grudge. They'll say the deck was a speculative brainstorm that never went anywhere. They'll say the Legal note was followed. They'll say the README describes a system that was never deployed."</p>
+    <p>"And Rajiv's PDF?"</p>
+    <p>"Rajiv's PDF is the best thing you have. It's on their letterhead, signed by their own officer, in response to a legal request. They can't call that a fake." Farah nodded slowly. "But it's one person. They'll say it's an error. A misconfiguration affecting a single account. They'll apologise to Rajiv, settle quietly and fix nothing."</p>
+    <p>She looked at Arjun.</p>
+    <p>"I need the forecasts themselves," she said. "Not pictures of them. The actual records. In a form nobody can argue with."</p>
+    <p class="beat">Arjun had known it would come to this. He'd known since Sunday night, if he was honest. He'd known since he'd sat on the bathroom floor and calculated a session ID.</p>
+    <p>"Every record in the audit log is signed," he said. "Cryptographically. With Asterion's audit signing key. It's how we prove to customers and regulators that the log hasn't been tampered with. The public half of that key is published. Anyone in the world can download it and check a record."</p>
+    <p>Farah's eyes sharpened. "So if you had the records themselves—"</p>
+    <p>"Then anyone could verify them. You. A court. The Data Protection Board. Every one of the four hundred and twelve forecasts, with its timestamp, its signature, its Replication Status, its hidden source field. Proof, signed by Asterion's own key, that their audit system recorded predictions about named employees before those events happened. Rajiv's cardiac arrest included."</p>
+    <p>"They couldn't deny that," Maya said quietly.</p>
+    <p>"They couldn't deny that," Arjun agreed. "It would be like denying their own handwriting."</p>
+    <p>"So get them," Farah said.</p>
+    <p>"It isn't that simple." He opened his notebook to a page he'd written on Monday. "A signed export, the kind that keeps the signatures intact, isn't something ordinary engineers can do. It's called an evidentiary export. It's meant for legal cases and regulators. It needs a principal architect's credentials, a hardware key and a fully trusted device."</p>
+    <p>"You're a principal architect."</p>
+    <p>"They've cut my archive access."</p>
+    <p>"Not that kind," Maya said suddenly. "Arjun. They cut your <em>standard</em> access. Read-only. Through the console." She sat up straighter. "Break-glass is different, isn't it? Evidentiary export is a break-glass procedure. It's designed to work even when normal access is down. For emergencies. For regulators. It checks the hardware key and the device, not your normal permissions."</p>
+    <p>He nodded slowly. "It's designed so that nobody can lock out the people responsible for the integrity of the audit log. Not even an SVP. I wrote that requirement myself. In 2021."</p>
+    <p>"Of course you did," Farah said drily.</p>
+    <p>"But it only works from a fully trusted device," Arjun said. "And I only have one."</p>
+    <p>Maya understood first. He saw it in her face.</p>
+    <p>"The laptop," she said. "The one in the cupboard."</p>
+    <p>"The one in the cupboard."</p>
+    <p class="beat">He explained it to Farah. The deterministic session IDs. The forecast login on 29 June at 10:14:32, from his home network. Previous Session: S-4E91C8A2. The chain waiting for its first link.</p>
+    <p>"The moment I open that laptop and log in," he said, "I create S-4E91C8A2. That's the session the forecast's been waiting for. Then if I log in again, the chain is complete. The forecast matches."</p>
+    <p>"But the forecast was for 29 June," Farah said. "That was eleven days ago. Doesn't it expire?"</p>
+    <p>"I wondered that too." He turned a page. "So this afternoon I checked. Every one of the four hundred and twelve forecasts. How long between the forecast's timestamp and the moment it was finally closed, Complete or Withdrawn." He showed her the numbers. "Most closed within hours. A few took days. The longest took twenty days and twenty-two hours. Nothing has ever taken longer than twenty-one days."</p>
+    <p>"So there's a window."</p>
+    <p>"Twenty-one days. The reconciler, the part of the system that matches forecasts to reality, waits up to three weeks for evidence. It doesn't match on exact time. It matches on <em>signature</em>: the user, the device, the session chain. As long as those match, inside the window, the forecast completes."</p>
+    <p>"Until when?"</p>
+    <p>"Twentieth of July."</p>
+    <p>Farah was quiet for a moment. "So it's still waiting."</p>
+    <p>"It's been waiting since Sunday the twenty-eighth," Arjun said. "For me to open one laptop."</p>
+    <p class="beat">They talked until nearly midnight.</p>
+    <p>Farah laid it out the way Arjun would have laid out a deployment plan. If he made the export, the records had to go somewhere safe immediately, somewhere Asterion couldn't reach. She would receive them. Her editor and the publication's lawyer would verify the signatures independently, against Asterion's published key. Rajiv and Lakshmi had already agreed to be named. Maya would be named too. Vikram, if he was willing, could be an anonymous source.</p>
+    <p>At the same time, a formal complaint would be filed with the Data Protection Board of India, under the Act, with the evidence attached. Farah knew a lawyer who did this kind of work. Maya had already spoken to her.</p>
+    <p>"And the rule?" Maya asked. "The four lines."</p>
+    <p>"Once the export is safe," Arjun said, "I remove it. Emergency change. Break-glass again. Same device, same key." He looked at his hands. "It's been <em>temporary</em> for three years. Someone should finally finish the job."</p>
+    <p>"They'll know the moment you log in," Maya said. "They're watching your account. They'll see a break-glass session from your home laptop, and they'll see an evidentiary export, and they'll kill your access."</p>
+    <p>"Probably within minutes."</p>
+    <p>"So you'll have minutes."</p>
+    <p>"I'll have minutes."</p>
+    <p>Farah closed her notebook.</p>
+    <p>"When?" she said.</p>
+    <p>Arjun thought about it. Devika at ten o'clock tomorrow, on the twelfth floor, waiting for his answer. The badge forecast: Friday, six o'clock, <em>Employment ended</em>. If he said no to Devika in the morning, by the evening he would have no badge, no account, no credentials. No break-glass. No laptop that the system trusted. Nothing.</p>
+    <p>"Not tomorrow," he said. "If I refuse her tomorrow, they'll lock everything by six. I need to still be an employee when I log in."</p>
+    <p>"Then don't refuse her," Maya said.</p>
+    <p>"Then don't refuse her," Farah agreed. "Ask for more time. Ask for the weekend. Give her what she wants to hear." She stood up and put her tote bag on her shoulder. "Saturday, then?"</p>
+    <p>Arjun looked at the window, where the neem tree moved gently against the dark.</p>
+    <p>"Saturday morning," he said.</p>
+    <p>Farah nodded. At the door, she turned.</p>
+    <p>"Mr Mehra," she said. "I've done this for a long time. People who do what you're about to do don't usually get their old lives back. You understand that?"</p>
+    <p>"I understand it."</p>
+    <p>"Good." She looked at him with something that might have been respect. "Then I'll see you on Saturday."</p>
+    <p>After she'd gone, Maya sat on the floor among her books and looked at him.</p>
+    <p>"You haven't told me something," she said.</p>
+    <p>"What do you mean?"</p>
+    <p>"Since this afternoon. You've been somewhere else. You've had a face like you're doing arithmetic you don't want to finish." She tilted her head. "What is it?"</p>
+    <p>He thought about the photograph. The grey hoodie. The chipped mug.</p>
+    <p><em>@arjun.mehra: I'm going to try and fix the audit sync issue.</em></p>
+    <p>"Nothing," he said. "Nothing yet."</p>
+    <p>Maya looked at him for a long time. She didn't believe him. She didn't push.</p>
+    <p>"Saturday," she said.</p>
+    <p>"Saturday."</p>
+  </div>
+  <div class="end">END OF CHAPTER 25</div>
+</article>
+
+<nav class="pager">
+  <a href="chapter-24.html"><span class="small">Previous</span>← Chapter 24: The War Room</a>
+  <a href="chapter-26.html" style="text-align:right"><span class="small">Next</span>Chapter 26: Seventy-One Percent →</a>
+</nav>
+
+<footer>© 2026 WittyVibe Studios · A work of fiction.</footer>
+</body>
+</html>
