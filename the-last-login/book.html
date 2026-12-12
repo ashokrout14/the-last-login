@@ -89,6 +89,15 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
 .cover{position:relative;width:100%;height:100%;padding:12% 11%;display:flex;flex-direction:column;align-items:flex-start;color:#e6e1d6;
   background:radial-gradient(120% 70% at 80% 10%,rgba(227,168,64,.16),transparent 60%),linear-gradient(160deg,#151a22,#0a0c10 70%);font-family:var(--serif);border-radius:0 4px 4px 0;overflow:hidden}
 .book.single .cover{border-radius:4px}
+.cover.bc{border-radius:4px 0 0 4px;align-items:stretch}
+.cover.bc::before{left:auto;right:0;background:linear-gradient(270deg,rgba(0,0,0,.5),transparent)}
+.bc-blurb{font-size:clamp(14px,1.9vh,17px);line-height:1.6;color:#cfcabd;margin:0 0 1.2em}
+.bc-quote{font-style:italic;font-size:clamp(16px,2.3vh,21px);line-height:1.4;color:#e6e1d6;margin:auto 0 1.4em}
+.bc-next{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a919c;line-height:1.8}
+.bc-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.bc-code{background:#f4f1ea;padding:6px 8px 4px;border-radius:2px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bc-code i{display:block;height:34px;width:96px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 3px,#111 3px 4px,transparent 4px 7px,#111 7px 10px,transparent 10px 11px)}
+.bc-code span{font-family:var(--mono);font-size:8px;color:#111;letter-spacing:.08em}
 .cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent)}
 .c-series{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a6a296}
 .c-title{font-size:clamp(40px,6.4vh,68px);line-height:.98;margin-top:auto;letter-spacing:-.01em}
@@ -196,7 +205,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     <div class="leaf l" id="leafL"></div>
     <div class="leaf r" id="leafR"></div>
     <div class="clip" id="clip">
-<section class="sec front" id="cover" data-title="Cover"><div class="flow">
+<section class="sec front" id="cover" data-cover="front" data-title="Cover"><div class="flow">
 <div class="cover">
   <div class="c-series">The Arjun Mehra Chronicles · Book One</div>
   <div class="c-title">The Last Login</div>
@@ -2579,6 +2588,15 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
   </ul>
   <div class="tp-pub">WittyVibe Stories<br>story.wittyvibestudios.com</div>
 </div></div></section>
+<section class="sec back" id="backcover" data-cover="back" data-title="Back cover"><div class="flow">
+<div class="cover bc" style="background:radial-gradient(120% 70% at 20% 10%,rgba(227,168,64,.14),transparent 60%),linear-gradient(200deg,#151a22,#0a0c10 70%)">
+  <div class="c-series">The Arjun Mehra Chronicles · Book One</div>
+  <div class="bc-quote">Some systems don't predict the future.<br>They schedule it.</div>
+  <p class="bc-blurb">On a quiet Sunday morning in Bengaluru, a Principal Cloud Architect opens his company's audit logs and finds a successful login dated tomorrow. It comes from his own account, on his home network, and it passes every check. Audit logs can't be changed. So either the system is wrong, or tomorrow has already been written.</p>
+  <div class="bc-next">Book Two · The Silent Protocol<br>Coming soon</div>
+  <div class="bc-foot"><div class="c-pub" style="margin:0">WittyVibe <span>Stories</span></div>
+  <div class="bc-code" aria-hidden="true"><i></i><span>STORY.WITTYVIBESTUDIOS.COM</span></div></div>
+</div></div></section>
     </div>
     <div class="gutter" id="gutter"></div>
     <div class="head" id="headL"></div><div class="head" id="headR"></div>
@@ -2619,7 +2637,8 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     try { localStorage.setItem(KEY, JSON.stringify({ s: secs[S].id, f: frac, fs, theme })); } catch (e) {}
   }
   const step = () => spread ? 2 : 1;
-  const isCover = i => secs[i].id === "cover";
+  const isCover = i => !!secs[i].dataset.cover;          // front or back cover: one page, no margins
+  const isBack = i => secs[i].dataset.cover === "back";     // back cover sits on the left page
   const lastStart = i => spread ? Math.floor((counts[i] - 1) / 2) * 2 : counts[i] - 1;
 
   function layout(keepFrac) {
@@ -2650,7 +2669,7 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
       const s = secs[i], cover = isCover(i);
       const w = cover ? pageW : cw, h = cover ? pageH : ch, gap = cover ? 0 : 2 * padX;
       Object.assign(f.style, { width: w + "px", height: h + "px", columnWidth: w + "px", columnGap: gap + "px",
-        left: (cover ? (spread ? pageW : 0) : padX) + "px", top: (cover ? 0 : top) + "px", transform: "none" });
+        left: (cover ? (spread && !isBack(i) ? pageW : 0) : padX) + "px", top: (cover ? 0 : top) + "px", transform: "none" });
       if (cover) { f.style.columnCount = 1; return 1; }
       s.style.display = "block";
       const mk = f.lastElementChild;
@@ -2691,8 +2710,8 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     flows[S].style.transform = isCover(S) ? "none" : `translateX(${-P * pageW}px)`;
     const cover = isCover(S) && spread;
     book.classList.toggle("coveron", cover);
-    $("leafL").classList.toggle("void", cover);
-    $("leafR").classList.toggle("void", false);
+    $("leafL").classList.toggle("void", cover && !isBack(S));
+    $("leafR").classList.toggle("void", cover && isBack(S));
     const sec = secs[S], title = sec.dataset.title, body = S >= FRONT && !sec.classList.contains("back");
     const blankR = spread && P + 1 >= counts[S];
     $("headL").textContent = body ? (spread ? BOOK : title) : "";
@@ -2753,8 +2772,9 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     change();
     const nS = S, nP = P;
     // on the cover spread the left page is empty and the cover is the right page
-    const L = (s, p) => isCover(s) ? [null, -1] : [s, p];
-    const R = (s, p) => isCover(s) ? [s, 0] : [s, p + 1];
+    // the back cover is the left page and its right page is empty
+    const L = (s, p) => isCover(s) ? (isBack(s) ? [s, 0] : [null, -1]) : [s, p];
+    const R = (s, p) => isCover(s) ? (isBack(s) ? [null, -1] : [s, 0]) : [s, p + 1];
     const mk = (cls, left) => { const d = document.createElement("div"); d.className = cls; d.style.width = pageW + "px"; d.style.left = left + "px"; return d; };
     const still = mk("snap", dir > 0 ? 0 : pageW);   // the old page on the far side, until the sheet lands on it
     const sheet = mk("turn " + (dir > 0 ? "fwd" : "back"), dir > 0 ? pageW : 0);
@@ -2764,7 +2784,9 @@ body[data-theme="night"] .prose .log .done{color:#5fb98a}
     else { snapshot(...R(oS, oP), still); snapshot(...L(oS, oP), fF); snapshot(...R(nS, nP), fB); }
     if (still.classList.contains("void")) {
       // opening the cover: hide the new left page (and its shadow) until the cover lands on it
-      Object.assign(still.style, { background: "var(--bg)", left: "-90px", top: "-90px", width: pageW + 90 + "px", height: pageH + 180 + "px" });
+      // (or, closing backwards from the back cover, the new right page)
+      const onRight = dir < 0;
+      Object.assign(still.style, { background: "var(--bg)", left: (onRight ? pageW : -90) + "px", top: "-90px", width: pageW + 90 + "px", height: pageH + 180 + "px" });
     }
     const shF = document.createElement("div"); shF.className = "shade"; fF.appendChild(shF);
     const shS = document.createElement("div"); shS.className = "shade"; still.appendChild(shS);
