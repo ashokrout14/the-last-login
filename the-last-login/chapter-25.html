@@ -33,7 +33,7 @@
     <p class="beat">Farah wrote for <em>The Ledger</em>, a small, stubborn, reader-funded publication in Bengaluru that covered the technology industry the way other newspapers covered politics. Maya had known her for years. They had been at college together, briefly, before Farah dropped out of computer science to study journalism, <em>because</em>, as she put it, <em>someone has to read the terms and conditions</em>.</p>
     <p>She had written about workplace surveillance for two years. Keystroke monitoring. Productivity scoring. A delivery company that docked drivers' pay based on how often they stopped. She had been sued twice and won twice.</p>
     <p>She listened to everything.</p>
-    <p>She listened to Arjun's account, from the first Sunday to the photograph in the war room chat. She read his notebook, page by page, without comment. She looked at every one of Maya's photographs: the README, the deck, the Legal note with its one-line reply, the screenshots of the forecasts. She read Rajiv's PDF twice, and on the second reading she stopped at page nine for a long time.</p>
+    <p>She listened to Arjun's account, from the first Sunday to the photograph in the war room chat. She read his notebook, page by page, without comment. She looked at every one of Maya's photographs: the README, the deck, the Legal note with its one-line reply, the screenshots of the forecasts. She read Rajiv's PDF twice, and on the second reading she stopped at page nine and didn't turn it.</p>
     <p>Then she took off her glasses, rubbed her eyes and put them back on.</p>
     <p>"Okay," she said. "This is real. I believe you. That's not the problem."</p>
     <p>"What's the problem?" Maya asked.</p>
@@ -42,10 +42,10 @@
     <p>"Rajiv's PDF is the best thing you have. It's on their letterhead, signed by their own officer, in response to a legal request. They can't call that a fake." Farah nodded slowly. "But it's one person. They'll say it's an error. A misconfiguration affecting a single account. They'll apologise to Rajiv, settle quietly and fix nothing."</p>
     <p>She looked at Arjun.</p>
     <p>"I need the forecasts themselves," she said. "Not pictures of them. The actual records. In a form nobody can argue with."</p>
-    <p class="beat">Arjun had known it would come to this. He'd known since Sunday night, if he was honest. He'd known since he'd sat on the bathroom floor and calculated a session ID.</p>
+    <p class="beat">Arjun had known it would come to this. He'd known since Wednesday night, if he was honest. He'd known since he'd sat on the bathroom floor and calculated a session ID.</p>
     <p>"Every record in the audit log is signed," he said. "Cryptographically. With Asterion's audit signing key. It's how we prove to customers and regulators that the log hasn't been tampered with. The public half of that key is published. Anyone in the world can download it and check a record."</p>
     <p>Farah's eyes sharpened. "So if you had the records themselves—"</p>
-    <p>"Then anyone could verify them. You. A court. The Data Protection Board. Every one of the four hundred and twelve forecasts, with its timestamp, its signature, its Replication Status, its hidden source field. Proof, signed by Asterion's own key, that their audit system recorded predictions about named employees before those events happened. Rajiv's cardiac arrest included."</p>
+    <p>"Then anyone could verify them. You. A court. The Data Protection Board. Every forecast, four hundred and thirty-one at the last count, with its timestamp, its signature, its Replication Status, its hidden source field. Proof, signed by Asterion's own key, that their audit system recorded predictions about named employees before those events happened. Rajiv's cardiac arrest included."</p>
     <p>"They couldn't deny that," Maya said quietly.</p>
     <p>"They couldn't deny that," Arjun agreed. "It would be like denying their own handwriting."</p>
     <p>"So get them," Farah said.</p>
@@ -61,8 +61,8 @@
     <p>"The one in the cupboard."</p>
     <p class="beat">He explained it to Farah. The deterministic session IDs. The forecast login on 29 June at 10:14:32, from his home network. Previous Session: S-4E91C8A2. The chain waiting for its first link.</p>
     <p>"The moment I open that laptop and log in," he said, "I create S-4E91C8A2. That's the session the forecast's been waiting for. Then if I log in again, the chain is complete. The forecast matches."</p>
-    <p>"But the forecast was for 29 June," Farah said. "That was eleven days ago. Doesn't it expire?"</p>
-    <p>"I wondered that too." He turned a page. "So this afternoon I checked. Every one of the four hundred and twelve forecasts. How long between the forecast's timestamp and the moment it was finally closed, Complete or Withdrawn." He showed her the numbers. "Most closed within hours. A few took days. The longest took twenty days and twenty-two hours. Nothing has ever taken longer than twenty-one days."</p>
+    <p>"But the forecast was for 29 June," Farah said. "That was ten days ago. Doesn't it expire?"</p>
+    <p>"I wondered that too." He turned a page. "Maya ran the numbers for me last week, before they took her access. Every forecast we'd seen. How long between the forecast's timestamp and the moment it was finally closed, Complete or Withdrawn." He showed her the numbers. "Most closed within hours. A few took days. The longest took twenty days and twenty-two hours. Nothing has ever taken longer than twenty-one days."</p>
     <p>"So there's a window."</p>
     <p>"Twenty-one days. The reconciler, the part of the system that matches forecasts to reality, waits up to three weeks for evidence. It doesn't match on exact time. It matches on <em>signature</em>: the user, the device, the session chain. As long as those match, inside the window, the forecast completes."</p>
     <p>"Until when?"</p>
@@ -93,11 +93,11 @@
     <p>After she'd gone, Maya sat on the floor among her books and looked at him.</p>
     <p>"You haven't told me something," she said.</p>
     <p>"What do you mean?"</p>
-    <p>"Since this afternoon. You've been somewhere else. You've had a face like you're doing arithmetic you don't want to finish." She tilted her head. "What is it?"</p>
+    <p>"Since this afternoon. You've been somewhere else. You've had a face like you're doing arithmetic you don't want to finish." She leaned back against the books. "What is it?"</p>
     <p>He thought about the photograph. The grey hoodie. The chipped mug.</p>
     <p><em>@arjun.mehra: I'm going to try and fix the audit sync issue.</em></p>
     <p>"Nothing," he said. "Nothing yet."</p>
-    <p>Maya looked at him for a long time. She didn't believe him. She didn't push.</p>
+    <p>Maya looked at him. She didn't believe him. She didn't push.</p>
     <p>"Saturday," she said.</p>
     <p>"Saturday."</p>
   </div>
