@@ -2939,13 +2939,11 @@ body.is-touch .coach .touch,body:not(.is-touch) .coach .mouse{display:block}
   else if (store.s && secs.some(s => s.id === store.s)) { S = secs.findIndex(s => s.id === store.s); startFrac = store.f; }
   const go = () => layout(startFrac);
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
-  // one-time guide (shared by every WittyVibe book on this device)
+  // page-turn guide: shown every time a book is opened
   document.body.classList.toggle("is-touch", matchMedia("(pointer: coarse)").matches || "ontouchstart" in window);
-  let coached = false;
-  try { coached = localStorage.getItem("wv-reader-guide") === "1"; } catch (e) {}
+  const coached = false;
   function closeCoach() {
     const c = $("coach"); if (c.hidden) return;
-    try { localStorage.setItem("wv-reader-guide", "1"); } catch (e) {}
     c.classList.add("hide"); setTimeout(() => { c.hidden = true; }, 260);
   }
   if (!coached) {
