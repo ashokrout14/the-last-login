@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · WittyVibe Stories</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0e11">
+<!-- Served by GitHub Pages for any missing path, so every link here is root-absolute. -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .nf { min-height: calc(100vh - 53px - 78px); display: flex; align-items: center; }
+  .nf .hero { width: 100%; padding-top: 72px; padding-bottom: 96px; }
+  .nf h1 { font-size: clamp(40px, 7vw, 76px); }
+  .nf .code { color: var(--accent); }
+  .nf .terminal { margin-top: 32px; }
+  .nf .terminal .row { white-space: normal; overflow-wrap: anywhere; }
+  .nf .terminal .row .k { color: var(--muted); }
+  .nf .terminal .row .bad { color: #e0715f; }
+  .nf .terminal .row.future { animation-delay: .6s; }
+  .nf .actions { margin-top: 32px; }
+  .nf .actions .btn { margin-top: 0; }
+  .nf .picks { margin-top: 44px; max-width: 640px; }
+  .nf .picks h2 { font-family: var(--mono); font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  .nf .toc .title { font-size: 18px; }
+  @media (max-width: 600px) { .nf .actions .btn.ghost { margin-left: 0; margin-top: 12px; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">WittyVibe <span>Stories</span></a>
+  <nav>
+    <a href="/">Stories</a>
+    <a href="https://wittyvibestudios.com/">Studio</a>
+  </nav>
+</header>
+
+<main class="hero-wrap nf">
+  <div class="rain" aria-hidden="true"></div>
+  <section class="hero">
+    <div class="eyebrow">Error <span class="code">404</span> · Page not found</div>
+    <h1>This page never logged in.</h1>
+    <p class="tagline">No session, no trace, no record it was ever here.</p>
+    <p class="logline">The link may be old, mistyped, or pointing at a chapter we haven't written yet. The stories themselves are all still here.</p>
+
+    <div class="terminal" role="img" aria-label="Access log: the requested page was not found.">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>access.log</span></div>
+      <div class="body">
+        <div class="row"><span class="k" id="nf-time">--:--:--</span> GET <span id="nf-path">/</span></div>
+        <div class="row"><span class="k">lookup</span> page … <span class="bad">NOT_FOUND</span></div>
+        <div class="row"><span class="k">last seen</span> never</div>
+        <div class="row future">status: PENDING · try the library instead <span class="caret"></span></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn" href="/">Back to all stories</a>
+      <a class="btn ghost" href="/the-last-login/">Start The Last Login</a>
+    </div>
+
+    <div class="picks">
+      <h2>Or pick up a story</h2>
+      <ul class="toc">
+        <li><a href="/the-last-login/"><span class="title">The Last Login</span><span class="tag">Serial · 30 chapters</span></a></li>
+        <li><a href="/second-opinion/"><span class="title">Second Opinion</span><span class="tag">Short story · 18 min</span></a></li>
+        <li><a href="/lgtm/"><span class="title">LGTM</span><span class="tag">Short story · 14 min</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 <a href="https://wittyvibestudios.com/">WittyVibe Studios</a> · All stories are works of fiction.</footer>
+
+<script>
+  var p = location.pathname; try { p = decodeURI(p); } catch (e) {}
+  document.getElementById("nf-path").textContent = p;
+  document.getElementById("nf-time").textContent = new Date().toTimeString().slice(0, 8);
+</script>
+</body>
+</html>
