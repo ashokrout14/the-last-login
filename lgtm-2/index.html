@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LGTM: The Last Arrow · A WittyVibe short story</title>
+<meta name="description" content="LGTM: The Last Arrow: a tech thriller short story from WittyVibe Stories. About 16 minutes to read.">
+<!-- social -->
+<link rel="canonical" href="https://story.wittyvibestudios.com/lgtm-2/">
+<meta property="og:site_name" content="WittyVibe Stories">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LGTM: The Last Arrow · A WittyVibe short story">
+<meta property="og:description" content="The machine was told not to look. So was a person. Part 2 of LGTM: six months after the KhataPay fraud, sixty-three lakh rupees are still missing. About 16 minutes to read.">
+<meta property="og:url" content="https://story.wittyvibestudios.com/lgtm-2/">
+<meta property="og:image" content="https://story.wittyvibestudios.com/og/lgtm.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LGTM: The Last Arrow: a code review approved in 4 seconds, from the LGTM series.">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LGTM: The Last Arrow · A WittyVibe short story">
+<meta name="twitter:description" content="The machine was told not to look. So was a person. Part 2 of LGTM: six months after the KhataPay fraud, sixty-three lakh rupees are still missing. About 16 minutes to read.">
+<meta name="twitter:image" content="https://story.wittyvibestudios.com/og/lgtm.png">
+<meta name="twitter:image:alt" content="LGTM: The Last Arrow: a code review approved in 4 seconds, from the LGTM series.">
+<meta name="theme-color" content="#0c0e11">
+<!-- /social -->
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --bg:#0c0e11; --bar:#13161b; --line:#242932; --text:#d8dce2; --mutedui:#8a919c; --amber:#e3a840;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,"SF Mono",monospace;
+  --fs:19px;
+}
+body[data-theme="paper"]{--page:#f4ecdc;--ink:#2a251f;--muted:#857a6a;--acc:#9a6410;--box:rgba(70,45,10,.06);--edge:#d9cdb6}
+body[data-theme="sepia"]{--page:#e7d7b8;--ink:#3a2d1c;--muted:#7d6a4f;--acc:#8a560c;--box:rgba(70,45,10,.08);--edge:#c9b48e}
+body[data-theme="night"]{--page:#171a1f;--ink:#d3d6db;--muted:#868d98;--acc:#e3a840;--box:rgba(255,255,255,.045);--edge:#2a2f37}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden;
+  display:grid;grid-template-rows:52px 1fr 58px;grid-template-columns:minmax(0,1fr);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bar);font-size:14px;min-width:0}
+.top .back{color:var(--mutedui);text-decoration:none;white-space:nowrap}
+.top .back:hover{color:var(--text)}
+.top .where{flex:1;text-align:center;font-family:var(--serif);font-size:15px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tools{display:flex;gap:4px}
+.tools button{height:34px;min-width:34px;padding:0 9px;border-radius:7px;color:var(--mutedui);border:1px solid transparent;font-size:14px}
+.tools button:hover{color:var(--text);border-color:var(--line)}
+.tools .sw{width:14px;height:14px;border-radius:50%;display:inline-block;vertical-align:-2px;border:1px solid #555}
+
+/* stage + book */
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+.book{position:relative;perspective:2400px;user-select:none;-webkit-user-select:none}
+.leaf{position:absolute;top:0;height:100%;background:var(--page);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.leaf.l{left:0;border-radius:4px 0 0 4px}
+.leaf.r{border-radius:0 4px 4px 0}
+.book.single .leaf.l{border-radius:4px}
+.leaf.void{background:transparent;box-shadow:none}
+.gutter{position:absolute;top:0;height:100%;width:70px;margin-left:-35px;pointer-events:none;z-index:3;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,.13) 42%,rgba(0,0,0,.24) 50%,rgba(0,0,0,.10) 58%,transparent)}
+.book.single .gutter,.book.coveron .gutter{display:none}
+.clip{position:absolute;inset:0;overflow:hidden;z-index:2}
+.sec{display:none;position:absolute;inset:0}
+.sec.on{display:block}
+.flow{position:absolute;column-fill:auto;color:var(--ink);font-family:var(--serif);font-size:var(--fs);line-height:1.58;
+  font-kerning:normal;font-variant-ligatures:common-ligatures;will-change:transform}
+.mk{display:block;height:1px}
+.head,.foot{position:absolute;z-index:4;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.foot{letter-spacing:.08em;font-size:11px;text-transform:none}
+
+/* prose */
+.prose p{margin:0;text-align:justify;hyphens:auto;-webkit-hyphens:auto;orphans:2;widows:2}
+.prose p+p{text-indent:1.4em}
+.prose p.beat{margin-top:1.1em;text-indent:0}
+.prose p.beat::before{content:"✦";display:block;text-align:center;color:var(--muted);font-size:.7em;margin-bottom:.9em;letter-spacing:0}
+.prose p.beat+p{text-indent:1.4em}
+.prose>p:first-child{text-indent:0}
+.prose>p:first-child::first-letter{float:left;font-size:3.35em;line-height:.86;padding:.06em .08em 0 0;color:var(--acc)}
+.prose em{font-style:italic}
+.prose code{font-family:var(--mono);font-size:.8em}
+.prose .log{font-family:var(--mono);font-size:.7em;line-height:1.55;background:var(--box);border-left:2px solid var(--acc);
+  padding:.65em .85em;margin:.9em 0;break-inside:avoid;overflow-wrap:anywhere;text-align:left}
+.prose .log .k{color:var(--muted)}
+.prose .log .pending{color:var(--acc);font-weight:600}
+.prose .log .done{color:#3d8a62}
+body[data-theme="night"] .prose .log .done{color:#5fb98a}
+.prose .log+p,.prose .note+p{text-indent:0}
+.prose .note{font-style:italic;color:var(--ink);opacity:.85;border-left:1px solid var(--muted);padding-left:1em;margin:.9em 0;break-inside:avoid}
+.prose .note p{text-indent:0;text-align:left;margin:0 0 .2em}
+.prose .note em{font-style:normal}
+.opener{break-inside:avoid;padding-top:var(--drop,90px);margin-bottom:1.6em;text-align:center}
+.opener .kick{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.opener h2{font-weight:400;font-size:2.05em;line-height:1.1;margin:.35em 0 .5em;letter-spacing:-.005em}
+.opener .epi{font-style:italic;color:var(--muted);margin:0 auto .9em;max-width:22em;font-size:.95em}
+.opener .day{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--acc)}
+.opener::after{content:"";display:block;width:42px;height:1px;background:var(--muted);opacity:.5;margin:1.3em auto 0}
+.fin{text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:var(--muted);margin-top:2.4em;break-inside:avoid}
+
+/* front matter */
+.cover{position:relative;width:100%;height:100%;padding:12% 11%;display:flex;flex-direction:column;align-items:flex-start;color:#e6e1d6;
+  background:radial-gradient(120% 70% at 80% 10%,rgba(227,168,64,.16),transparent 60%),linear-gradient(160deg,#151a22,#0a0c10 70%);font-family:var(--serif);border-radius:0 4px 4px 0;overflow:hidden}
+.book.single .cover{border-radius:4px}
+.cover.bc{border-radius:4px 0 0 4px;align-items:stretch}
+.cover.bc::before{left:auto;right:0;background:linear-gradient(270deg,rgba(0,0,0,.5),transparent)}
+.bc-blurb{font-size:clamp(14px,1.9vh,17px);line-height:1.6;color:#cfcabd;margin:0 0 1.2em}
+.bc-quote{font-style:italic;font-size:clamp(16px,2.3vh,21px);line-height:1.4;color:#e6e1d6;margin:auto 0 1.4em}
+.bc-next{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a919c;line-height:1.8}
+.bc-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.bc-code{background:#f4f1ea;padding:6px 8px 4px;border-radius:2px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bc-code i{display:block;height:34px;width:96px;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 3px,#111 3px 4px,transparent 4px 7px,#111 7px 10px,transparent 10px 11px)}
+.bc-code span{font-family:var(--mono);font-size:8px;color:#111;letter-spacing:.08em}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.5),transparent)}
+.c-series{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a6a296}
+.c-title{font-size:clamp(40px,6.4vh,68px);line-height:.98;margin-top:auto;letter-spacing:-.01em}
+.c-rule{width:56px;height:2px;background:var(--amber);margin:26px 0 20px}
+.c-tag{font-style:italic;font-size:clamp(15px,2.1vh,19px);color:#b9b4a8;line-height:1.45}
+.c-log{margin-top:auto;font-family:var(--mono);font-size:12px;line-height:1.7;color:#7f8792;border-left:2px solid var(--amber);padding-left:12px}
+.c-log b{color:var(--amber);font-weight:600}
+.c-pub{margin-top:28px;font-family:var(--sans);font-weight:600;letter-spacing:.06em;font-size:13px}
+.c-pub span{color:#8a919c;font-weight:400}
+.titlepage{text-align:center;padding-top:var(--drop,90px)}
+.tp-title{font-size:2.3em;line-height:1.05}
+.tp-sub{font-style:italic;color:var(--muted);margin:.6em 0 2.6em}
+.tp-series{font-size:.95em;line-height:1.5}
+.tp-pub{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:3.4em 0 3em;line-height:1.9}
+.tp-copy{font-size:.68em;color:var(--muted);line-height:1.5;text-align:left;break-inside:avoid}
+.links{list-style:none;padding:0;margin:0 0 1em;font-size:.95em;line-height:2.1}
+.links a{color:var(--acc);text-decoration:none}
+.links a:hover{text-decoration:underline}
+.toc-h{font-weight:400;font-size:1.7em;text-align:center;margin:.4em 0 1em}
+.btoc{list-style:none;margin:0;padding:0;font-size:.86em}
+.btoc li.act{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:1.1em 0 .4em;break-after:avoid}
+.btoc a{display:flex;gap:.6em;align-items:baseline;padding:.22em 0;text-decoration:none;color:var(--ink);break-inside:avoid}
+.btoc a:hover .tt{color:var(--acc)}
+.btoc .tn{font-family:var(--mono);font-size:.68em;color:var(--muted);min-width:7.2em;white-space:nowrap}
+.btoc .tt{flex:1;border-bottom:1px dotted transparent}
+.btoc .pg{font-family:var(--mono);font-size:.7em;color:var(--muted)}
+
+/* characters */
+.cameo{display:flex;gap:.85em;align-items:flex-start;break-inside:avoid;margin:1.1em 0;padding:.8em .9em;border:1px solid var(--edge);border-left:3px solid var(--cc);
+  border-radius:4px;background:var(--box);text-indent:0;text-align:left;font-size:.74em;line-height:1.45}
+.cameo img,.castcard img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--cc)}
+.cr{font-family:var(--mono);font-size:.78em;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cn{font-size:1.3em;line-height:1.2;margin:.1em 0 .15em}
+.cq{font-style:italic;color:var(--acc);margin-bottom:.3em}
+.cb{color:var(--ink)}
+.prose .cameo+p{text-indent:0}
+.cast{font-size:.8em;line-height:1.45}
+.castcard{display:flex;gap:1em;align-items:flex-start;break-inside:avoid;padding:.9em 0 1em;border-bottom:1px solid var(--edge)}
+.castcard img{width:84px;height:84px}
+.castcard .cf{font-family:var(--mono);font-size:.72em;letter-spacing:.06em;color:var(--muted);margin-top:.45em}
+.castcard .cf a{color:var(--acc);text-decoration:none}
+.castcard.locked .lockbox{width:84px;height:84px;border-radius:50%;border:2px dashed var(--muted);display:grid;place-items:center;flex:none;color:var(--muted)}
+.castcard.locked .lockbox svg{width:30px;height:30px}
+.castcard.locked .cr{color:#c8624f}
+/* page turn */
+.turn{position:absolute;top:0;height:100%;z-index:6;pointer-events:none;transform-style:preserve-3d}
+.turn.fwd{transform-origin:left center}
+.turn.back{transform-origin:right center}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--page)}
+.face.b{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:9}
+.turn.fwd .face.f::after,.turn.back .face.b::after{background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 12%)}
+.turn.fwd .face.b::after,.turn.back .face.f::after{background:linear-gradient(270deg,rgba(0,0,0,.16),transparent 12%)}
+.face.void,.snap.void{background:transparent}
+.snap{position:absolute;top:0;height:100%;z-index:5;overflow:hidden;background:var(--page);pointer-events:none}
+.shade{position:absolute;inset:0;z-index:10;pointer-events:none;background:#000;opacity:0}
+.slide{animation:slide .26s ease}
+.slide.rev{animation-name:slider}
+@keyframes slide{from{opacity:.25;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes slider{from{opacity:.25;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+/* bottom bar */
+.bottom{display:flex;align-items:center;gap:14px;padding:0 16px;border-top:1px solid var(--line);background:var(--bar);font-family:var(--mono);font-size:12px;color:var(--mutedui)}
+.bottom .nav{width:38px;height:34px;border-radius:7px;border:1px solid var(--line);color:var(--text);font-size:16px}
+.bottom .nav:disabled{opacity:.3;cursor:default}
+.bottom input[type=range]{flex:1;accent-color:var(--amber);min-width:60px}
+.bottom .lbl{white-space:nowrap;min-width:150px;text-align:right}
+.pgbox input{width:3.4em;height:28px;background:#0c0e11;border:1px solid var(--line);color:var(--text);font:inherit;text-align:center;border-radius:6px;padding:0 2px;margin-left:4px}
+.pgbox input:focus{outline:none;border-color:var(--amber)}
+.pgbox input::placeholder{color:var(--mutedui)}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:50;display:none}
+.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.drawer .panel{position:absolute;left:0;top:0;bottom:0;width:min(380px,88vw);background:var(--bar);border-right:1px solid var(--line);overflow:auto;padding:18px 18px 40px}
+.drawer h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:4px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.drawer h3 button{font-size:22px;color:var(--mutedui)}
+.drawer .btoc{font-size:15px;font-family:var(--serif)}
+.drawer .btoc a{color:var(--text);padding:.4em .3em;border-radius:6px}
+.drawer .btoc a:hover{background:rgba(255,255,255,.04)}
+.drawer .btoc a.cur{background:rgba(227,168,64,.1)}
+.drawer .btoc .tn,.drawer .btoc .pg{color:var(--mutedui)}
+.drawer .btoc li.act{color:var(--amber)}
+.coach{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,6,8,.72)}
+.coach.hide{opacity:0;transition:opacity .25s}
+.coach[hidden]{display:none}
+.coach-card{width:min(340px,100%);background:var(--bar);border:1px solid var(--line);border-radius:16px;padding:26px 24px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.coach-card h4{font-family:var(--serif);font-weight:400;font-size:22px;margin:16px 0 8px;color:var(--text)}
+.coach-card p{margin:0 0 6px;font-size:14.5px;line-height:1.5;color:var(--mutedui)}
+.coach-card p b{color:var(--text);font-weight:600}
+.coach-card button{margin-top:16px;width:100%;height:44px;border-radius:10px;background:var(--amber);color:#17120a;font-weight:600;font-size:15px}
+.coach .touch,.coach .mouse{display:none}
+body.is-touch .coach .touch,body:not(.is-touch) .coach .mouse{display:block}
+.demo{position:relative;width:150px;height:96px;margin:0 auto}
+.demo .pg{position:absolute;top:8px;width:62px;height:80px;border-radius:4px;background:#f4ecdc}
+.demo .pg.l{left:12px;border-radius:4px 0 0 4px}.demo .pg.r{left:76px;border-radius:0 4px 4px 0}
+.demo .pg i{display:block;height:3px;margin:9px 8px 0;background:#cdbfa3;border-radius:2px}
+.demo .pg.r.turn2{transform-origin:left center;animation:demoTurn 2.4s ease-in-out infinite;background:#ece2cc}
+.demo .finger{position:absolute;top:44px;left:118px;width:22px;height:22px;border-radius:50%;background:rgba(227,168,64,.85);box-shadow:0 0 0 6px rgba(227,168,64,.25);animation:demoFinger 2.4s ease-in-out infinite}
+@keyframes demoFinger{0%,15%{transform:translateX(0);opacity:0}25%{opacity:1}60%{transform:translateX(-78px);opacity:1}75%,100%{transform:translateX(-78px);opacity:0}}
+@keyframes demoTurn{0%,25%{transform:perspective(300px) rotateY(0)}60%,100%{transform:perspective(300px) rotateY(-180deg)}}
+@media (prefers-reduced-motion:reduce){.demo .finger,.demo .pg.r.turn2{animation:none}}
+@media (max-width:640px){.prose p{text-align:left}.top .back span{display:none}.bottom{gap:8px;padding:0 10px}.bottom .lbl{min-width:0;font-size:11px}#pgTxt{display:none}.bottom input[type=range]{min-width:40px}.tools button{padding:0 7px}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+</style>
+</head>
+<body data-theme="paper">
+<header class="top">
+  <a class="back" href="../index.html" title="Back to all stories">← <span>All stories</span></a>
+  <div class="where" id="where">LGTM: The Last Arrow</div>
+  <div class="tools">
+    <button id="tocBtn" title="Contents" aria-label="Contents">☰</button>
+    <button id="smaller" title="Smaller text" aria-label="Smaller text">A−</button>
+    <button id="bigger" title="Larger text" aria-label="Larger text">A+</button>
+    <button id="themeBtn" title="Page colour" aria-label="Change page colour"><span class="sw" id="sw"></span></button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="book" id="book">
+    <div class="leaf l" id="leafL"></div>
+    <div class="leaf r" id="leafR"></div>
+    <div class="clip" id="clip">
+<section class="sec front" id="cover" data-cover="front" data-title="Cover"><div class="flow">
+<div class="cover" style="background:radial-gradient(120% 70% at 80% 10%, rgba(95,185,138,.16), transparent 60%), linear-gradient(160deg, #121a16, #090c0b 70%)">
+  <div aria-hidden="true" style="position:absolute;left:11%;right:11%;top:13%;font-family:ui-monospace,Consolas,monospace;font-size:clamp(9px,1.35vh,12px);line-height:1.7;opacity:.75"><div style="color:#d46a5f">-  AND source = 'merchant_portal'</div><div style="color:#5fb98a">checker=m.iyengar · 4s · "ok"</div></div>
+  <div class="c-series" style="position:relative">A WittyVibe short story · Tech thriller</div>
+  <div class="c-title" style="position:relative">LGTM: The Last Arrow</div>
+  <div class="c-rule" style="background:#5fb98a;position:relative"></div>
+  <div class="c-tag" style="position:relative">The machine was told not to look.<br>So was a person.</div>
+  <div class="c-log" style="border-color:#5fb98a;position:relative">rohan.bhatia · 9:19 AM<br>#finance-close · <b style="color:#5fb98a">LGTM ✅</b></div>
+  <div class="c-pub" style="position:relative">WittyVibe <span>Stories</span></div>
+</div></div></section>
+<section class="sec front" id="title" data-title="Title page"><div class="flow">
+<div class="titlepage">
+  <div class="tp-title">LGTM: The Last Arrow</div>
+  <div class="tp-sub">A short story</div>
+  <div class="tp-series">Tech thriller<br><em>About 16 minutes to read</em></div>
+  <div class="tp-pub">WittyVibe Stories<br>story.wittyvibestudios.com</div>
+  <div class="tp-copy">© 2026 WittyVibe Studios. This is a work of fiction. Names, characters, organisations, places and events are products of the imagination or used fictitiously. Any resemblance to actual persons or organisations is coincidental.</div>
+</div></div></section>
+<section class="sec front" id="recap" data-title="Previously"><div class="flow"><div class="opener"><div class="kick">Previously, in LGTM</div></div><div class="prose recap"><p>At KhataPay, a payments startup in Bengaluru, every change to the code goes first to Nitpick, an AI reviewer. Tanvi Kulkarni, twenty-four and eight months into her first job, notices that it approves every change from founding engineer Rohan Bhatia in four seconds flat.</p><p>She finds out why. Rohan had added a rule to the bot's guidelines telling it not to look at his work. Behind that rule, over ten months, he made a series of harmless-looking changes that skimmed a fraction of a paisa from four million transactions a day and sent it to a bank account in Hubballi. The total came to just over a crore of rupees.</p><p>Tanvi deleted the rule and asked the bot to look. It took forty-one seconds to lay the whole scheme out. Rohan was walked out of the building with his keyboard in a cardboard box.</p><p>The CTO asked Tanvi to rewrite the bot's rules from scratch. Her first rule: <em>The reviewer is never the last line of defence. A person is.</em></p></div></div></section>
+<section class="sec" id="story" data-title="LGTM: The Last Arrow"><div class="flow"><div class="opener"><div class="kick">A short story</div><h2>LGTM: The Last Arrow</h2><p class="epi">A machine can be told not to look. So can a person. A person can also be asked nicely.</p><div class="day">KHATAPAY · HSR LAYOUT, BENGALURU · SIX MONTHS LATER</div></div><div class="prose"><p>The file was eleven lines long, and Tanvi Kulkarni had been trying to make it twelve for three weeks.</p><div class="log">.nitpick/guidelines.md<br>1. The reviewer is never the last line of defence. A person is.<br>2. Nobody, including the founders, is exempt from review.<br>Nobody, including the reviewer, can change these rules<br>without a human approving it.<br>3.</div><p>It had once been two thousand lines. She had deleted them all in March, the week after a founding engineer walked out of the building with his mechanical keyboard in a cardboard box, and the CTO had asked her to write the rules again from scratch. She was on the platform team now, with a desk by the window and a new manager. The file was her job. People kept asking her to add things to it, and she kept saying no.</p><p>But there was supposed to be a third rule. She could feel the shape of it, the way you can feel a missing tooth with your tongue.</p><p>She typed: <em>3. Every system that moves money must be reviewed.</em></p><p>She looked at it. Every system that moved money <em>was</em> reviewed. Rohan's code had been reviewed twenty-three times. She deleted it.</p><p>She typed: <em>3. Approvals must take longer than four seconds.</em></p><p>Then she imagined forty engineers waiting five seconds before clicking <em>Approve</em>, and deleted that too.</p><p>She typed: <em>3. Trust, but verify.</em></p><p>Arvind, passing behind her with a plate of Maggi, read it over her shoulder and said, "That's a fridge magnet," and she deleted it before he had reached his own desk.</p><p>The cursor blinked after the number three. Outside the window, a BBMP truck was trying to reverse into a lane that was too narrow for it, and a crowd of delivery riders had stopped to give it advice.</p><p>She saved the file with the line still empty. She had learned, in March, that a rule written before you understood the problem was just a guess with a number in front of it.</p><p class="beat">The money that came back fitted on a single line of a spreadsheet.</p><div class="log">TM-0091 recovery summary (as of 14 Sep)<br><span class="k">Total diverted:</span>              ₹1,04,60,000<br>Frozen at Hubballi (UCB):      ₹41,20,000<br><span class="k">Unrecovered:</span>                   ₹63,40,000<br><span class="k">Last outbound transfer:</span>   07 Mar, 09:51 IST</div><p>Farida slid her phone across the canteen table so that Tanvi could see it, and then went back to her curd rice as if she had shown her a photograph of somebody's dog.</p><p>"Read the last line," she said.</p><p>Tanvi read it. Then she read it again, the way she had once read a pull request that had been approved in four seconds.</p><p>"Nine fifty-one," she said.</p><p>"Nine fifty-one."</p><p>Six months earlier, on a Friday morning in March, Tanvi had opened a pull request at 9:15 that deleted one paragraph from a file nobody read. Forty-one seconds later, the company's AI code reviewer had explained, in five numbered points, how KhataPay's founding engineer had spent ten months slicing a fraction of a paisa off four million transactions a day and sending it to a bank account in Hubballi. By 9:29, Rohan Bhatia's access to every production system had been revoked. By 9:35 he had been sitting in a meeting room on the fourth floor with the head of security, his laptop in a sealed bag and his phone face down in front of her.</p><p>At 9:51, somebody had logged into the Hubballi account and moved sixty-three lakh rupees out of it.</p><p>"He was with me," Farida said. "I was looking at him. He asked for a glass of water and I got him one, and I watched him drink it."</p><p>"Could he have scheduled it? Before?"</p><p>"The bank says no. It was a fresh login. A phone on a Jio network, somewhere in Bengaluru. The money went to three accounts in three cities, and two hours later it was gold." She finished her curd rice. "The police say he had an accomplice. Rohan says he did it alone and he must have given his password to a friend some time ago, and he can't remember which friend."</p><p>"Do you believe him?"</p><p>Farida had joined KhataPay from a bank, and had spent a year being ignored in meetings, and was now the person the CTO looked at before he said anything at all. She considered the question with great care.</p><p>"I believe," she said, "that someone knew to log in at nine fifty-one. And I'd like to know how."</p><p class="beat">Besides the rules file, Tanvi still had the reconciliation project, the one Rohan had asked her about over cappuccino on 27th Main with the full, generous attention that had turned out to be something else entirely. It had grown. It was now a nightly job that compared KhataPay's internal ledger, line by line, against what the banks said had actually happened, and wrote down every difference.</p><p>Arvind called it the Snitch. She had tried to stop him, and had failed, and now it was called the Snitch in the architecture diagrams.</p><p>On the Monday after her lunch with Farida, she ran the Snitch backwards for the first time, over the ten months that Rohan's money had been moving.</p><p>She had expected it to find the residue. That was what it was for. A fraction of a paisa, four million times a day, came to somewhere around thirty-five thousand rupees every night, and thirty-five thousand rupees every night was exactly the kind of thing a ledger was supposed to notice.</p><p>It did notice. That was the problem.</p><p>The residue had shown up every single month, in the finance team's own month-end reconciliation, as one line in a spreadsheet of two hundred.</p><div class="log"><span class="k">Variance:</span> fee rounding (settlement)    ₹10,42,118<br><span class="k">Classification:</span> IMMATERIAL — written off<br><span class="k">Reviewed:</span> m.iyengar    Status: OK</div><p>Ten months. Ten lines. Ten times the word <em>OK</em>.</p><p class="beat">"Meera Iyengar," said Arvind, looking over her shoulder, "signs two hundred of those a month. She's head of finance. Signing variances is her whole job. It's like being surprised that a dentist touched your teeth."</p><p>"Ten lakh rupees isn't immaterial."</p><p>"It is if the threshold says it is."</p><p>So Tanvi found the threshold.</p><p>It lived in the finance team's reconciliation config, which lived in a repository that Nitpick had never been allowed to read, because until six months ago nobody had thought of finance configuration as code. In April, the line that decided which variances a human had to explain, and which could be quietly written off, had said <code>₹5,000</code>.</p><p>In May, it had been changed to <code>₹15,00,000</code>.</p><p>The commit message said <em>chore: raise materiality threshold in line with transaction growth</em>. Transactions <em>had</em> grown. The new number was even defensible, in a nervous sort of way, if you were a company that had tripled in size in a year and had too many small variances to look at.</p><p>The change had been made in May, the same month Rohan had changed fee rounding to always round down. The author was m.iyengar. There was no reviewer. The finance repository did not have reviewers. It had Meera.</p><p>Tanvi sat very still and felt the same cold thing she had felt in March at three in the morning, with a notebook and an electricity bill. Then she made herself say the reasonable things out loud, because she had promised herself, after March, that she always would.</p><p>"It's a threshold. Finance teams raise thresholds. Lots of variances get written off. If she'd known about Rohan she wouldn't have needed to sign anything, she could have just not looked."</p><p>"She <em>didn't</em> look," said Arvind. "That's what signing it is."</p><p class="beat">The trouble with suspecting the head of finance was that the head of finance was very easy to like and very difficult to argue with.</p><p>Meera Iyengar had come to KhataPay from one of the big audit firms, where she had spent twelve years being the person in the room who had read the footnotes. She wore cotton saris and very good running shoes and carried a fountain pen she did not let anyone borrow. At the all-hands in March, after the CTO had finished talking about trust, it was Meera who had stood up and walked everyone through what would happen to the merchants who had lost their paise, which was that every one of them would be refunded, with interest, by the end of the month. They had been. People had clapped.</p><p>She had also written the internal report on the fraud. Tanvi had read it the week it came out, the way everyone had. It was forty pages long and very clear.</p><p>She read it again that night.</p><p>Page twenty-two explained how Rohan's test merchant had been able to receive real money. Test merchants at KhataPay were not supposed to have real bank accounts; the merchant portal refused to save one. According to the report, Rohan had got round this by adding the Hubballi account through a little-used "test merchant onboarding flow" that bypassed the usual maker-checker controls. The report recommended that the flow be removed. It had been, in April.</p><p>Under the paragraph, in a grey box, was the query the finance team had run to prove it.</p><div class="log">SELECT merchant_id, event, maker, checker, created_at<br>FROM beneficiary_audit<br>WHERE merchant_id = 'TM-0091'<br>AND source = 'merchant_portal'<br>ORDER BY created_at;<br>-- 0 rows: no maker-checker record exists for TM-0091</div><p>Tanvi looked at it for a long time.</p><p>She was not an auditor. She had never read a footnote she wasn't forced to. But she had spent eight months being taught, by a machine that left fourteen comments on a forty-line change, to read every line of somebody else's work as if it might be wrong. And this was code. This was somebody else's work.</p><p><code>AND source = 'merchant_portal'</code>.</p><p>The report said there was no maker-checker record. The query only looked in one place for it.</p><p class="beat">On Tuesday she went to find Sid.</p><p>Sid Menon was still on payouts, still on call one week in six, still mainly interested in cricket. Karnataka were playing a Ranji Trophy warm-up somewhere and he had the score open in a tab he kept trying to hide.</p><p>"Test merchant flow," he said. "Yeah, the one they deleted. Why?"</p><p>"Could you add a real bank account through it?"</p><p>"No." He didn't even think about it. "I tried, actually, for a demo last year. It only accepts the dummy IFSC codes. Anything real, it throws an error. We made it that way on purpose."</p><p>"So how would you add a real account to a test merchant?"</p><p>He looked at her properly for the first time, with the expression of a man who had heard a lot about March and had no desire to be in a sequel.</p><p>"Ops console," he said slowly. "Beneficiary change. But that goes through maker-checker. One person makes the change, someone else approves it. You'd need two people."</p><p>"Who can be a checker?"</p><p>"Me. Whoever's on call for payouts. Compliance." He hesitated. "And finance. Finance can check anything. It's their money."</p><p class="beat">Tanvi did not have access to the beneficiary audit table. She had learned, in March, that the most dangerous thing she could do was assume that she was the only person who could be trusted with a question.</p><p>So that afternoon she went to Farida's office, which had a door and a whiteboard and a plant that Farida had kept alive for six months out of what seemed to be sheer force of will. Tanvi put her notebook on the desk, open to a page with five boxes on it.</p><p>"I want to show you something," she said. "And I don't want to open a pull request about it. I want a person to look first."</p><p>Farida raised her eyebrows a very small amount, which for Farida was the same as applause.</p><p>Tanvi went through it in order, the way she had once drawn arrows for the money. The Snitch, finding the residue every month. Ten lines in a spreadsheet, each marked <em>OK</em>. A threshold raised from five thousand rupees to fifteen lakh in the same month that rounding changed, by the person who signed the spreadsheet, with no one to review it. A report that said no second person had approved the Hubballi account, and a query that had only looked where the answer wasn't.</p><p>She did not say what she thought it meant. Only what it did.</p><p>When she had finished, Farida opened her laptop, pulled up the query from page twenty-two, deleted one line and ran it.</p><div class="log">SELECT merchant_id, event, maker, checker, created_at<br>FROM beneficiary_audit<br>WHERE merchant_id = 'TM-0091'<br>ORDER BY created_at;<br>TM-0091  BENEFICIARY_ADD  maker=rohan.bhatia  checker=m.iyengar<br>source=ops_console  made=03 Oct 18:02:11<br>approved=03 Oct 18:02:15  comment="ok"<br>-- 1 row</div><p>Four seconds.</p><p>Neither of them said anything for a while. Outside the glass, somebody was demonstrating a new dashboard to the product team, and everyone was laughing at something on the screen.</p><p>"She approved it in four seconds," Tanvi said finally. "The account in Hubballi. She was the checker."</p><p>"She was <em>a</em> checker," said Farida, who had worked at a bank and knew exactly how many things a lawyer could do with four seconds. "Finance approves fifty beneficiary changes a day. She'll say Rohan asked her to tick it, and she trusted him, and she was in a hurry. That's negligence. It's not the same as nine fifty-one." She closed the laptop. "Somebody told her to log in at nine fifty-one. I want the somebody."</p><p class="beat">Tanvi went back to her desk and did the thing she was, she had begun to realise, actually good at. She read everything, in order, with a notebook.</p><p>Security had a complete export of KhataPay's Slack from the morning of 7 March, every message in every public channel, because Farida had taken it while the CTO was still sitting in a meeting room with his face in his hands. Tanvi had seen the morning from the inside. She had never read it from the outside.</p><p>At 9:15:04, she had opened her pull request.</p><p>At 9:15:06, because she had written <code>rohan.bhatia</code> in its description, GitHub had sent Rohan a notification. She had not thought about that in March. She thought about it now, and felt slightly sick, and wrote it down in the notebook anyway, because it was what had happened.</p><p>At 9:15:45, Nitpick had posted its review.</p><p>At 9:19:12, in the channel #finance-close, under a thread Meera had started the evening before, Rohan Bhatia had posted a reply.</p><p>The thread said: <em>Feb close. Any open items from settlement before I sign off? Need everything by 10 am tomorrow 🙏</em></p><p>Rohan's reply said:</p><div class="log">rohan.bhatia · 9:19 AM<br>LGTM ✅</div><p>That was all. Two words and a tick.</p><p>Tanvi scrolled up. Meera had started a month-end thread in #finance-close every month for two years, and every month someone from settlement had replied with a summary of open items: a reconciliation break, a delayed bank file, a merchant dispute. It was usually one of Rohan's two engineers. It was usually three or four paragraphs.</p><p>Rohan himself had never replied. Not once. Not in twenty-four months.</p><p>Except at 9:19 on 7 March, four minutes after a pull request had told him it was over, and ten minutes before he lost access to everything. Two words, in a busy channel, on a boring thread, that nobody in the world would have looked at twice.</p><p><em>Looks good to me.</em></p><p>At 9:21, according to the same export, Meera Iyengar had set her Slack status to <em>In a meeting — back by 11</em>.</p><p>She had not been in a meeting. Tanvi checked her calendar. Her calendar was empty until noon.</p><p class="beat">"LGTM," said Arvind, when she showed him, very late, after Farida had gone to the police. "Let's Get The Money."</p><p>"That's not funny."</p><p>"It's a little bit funny."</p><p>It was a little bit funny. That was what she couldn't get past. It was a joke you could tell in a code review. It was a joke you could tell in a court.</p><p class="beat">Meera asked to see her on Thursday.</p><p>She didn't send a message with an emoji. She came to Tanvi's desk at four in the afternoon, in a pale green sari with her fountain pen in her hand, and said, "Can we talk? Five minutes." And Tanvi, who had walked along 27th Main with shaking hands in March and had promised herself she would never do it again, said, "Yes. In Farida's office."</p><p>Meera smiled very slightly, as if Tanvi had passed a test she had set for somebody else.</p><p>Farida's office still had the plant in it. Farida sat behind her desk, and the CTO stood by the whiteboard with his arms folded, and Meera sat in the chair across from Tanvi and placed the fountain pen on the table, parallel to the edge.</p><p>"You've been reading my reconciliations," she said.</p><p>"Yes."</p><p>"Do you know how many variances I sign every month? Two hundred and twelve, on average. Do you know how many beneficiary changes I approve as checker? Between forty and sixty a day. I approve them between meetings. I approve them in the car. I approve them because a business that moves four million payments a day can't stop to ask every question, and everybody, everybody in this building, wants the green tick so that they can go home." She looked at the CTO, then back at Tanvi. "A checker is a person who is paid to say yes. That's the job. You of all people should understand that. You built a whole career in six months out of a machine that said yes."</p><p>"It said yes because Rohan told it to," said Tanvi. "You said yes because he told you to."</p><p>"I said yes because I was busy."</p><p>"You raised the threshold," Tanvi said, "in May. The same month he changed the rounding. So that his residue would be small enough to write off. And every month for ten months you signed it. And on 3 October you approved a real bank account for a test merchant in four seconds, which the portal can't do and you knew the portal can't do, because you wrote the report that said so." She took a breath. "And then you wrote a query for that report that only looked where the answer wasn't."</p><p>Meera said nothing.</p><p>Tanvi turned her laptop round. On the screen was #finance-close, the morning of 7 March. <em>LGTM ✅</em>. Then the status, <em>In a meeting — back by 11</em>, two minutes later.</p><p>"You've never been in a meeting on a Friday morning in two years," said Tanvi. "I checked."</p><p>For a long moment, the only sound in the room was the air conditioning, and somebody's phone buzzing in a bag.</p><p>Then Meera Iyengar picked up her fountain pen, and capped it, and uncapped it again.</p><p>"He'll be out in four years," she said, to no one in particular. "Perhaps three. He said his half would be waiting, and I said it would be." She looked at Tanvi. "He said you were good, you know. At coffee, that Thursday. He came back and said, <em>She'll find it.</em> I told him not to be dramatic. A junior engineer and a spellchecker."</p><p>"It's not a spellchecker," said Tanvi.</p><p>"No," said Meera. "I suppose it isn't."</p><p class="beat">The police found fifty-eight lakh rupees of gold coins on Monday, in a locker in Basavanagudi rented in the name of Meera's late mother. The rest, about five lakh, had become a secondhand Innova and a very expensive refrigerator, both of which were eventually auctioned.</p><p>Rohan, when they told him, didn't say anything for the whole of the visiting hour. At the end of it, his lawyer told the police, he had asked whether the bot had found her.</p><p>"No," the police had said. "A person did."</p><p>His lawyer said he had seemed, for reasons nobody understood, pleased.</p><p class="beat">The CTO did not call an all-hands this time. He sent an email with no charts in it and a list of changes, and the first change on the list had Tanvi's name next to it.</p><p>Maker-checker at KhataPay used to have two buttons: <em>Approve</em> and <em>Reject</em>. On the second Monday of October, it got a box.</p><p>The <em>Approve</em> button stayed grey until the checker had typed something into the box. Not <em>ok</em>. Not a tick. A sentence, at least ten words long, saying what they had actually checked. Sid complained about it on Slack for two days, with a lot of crying-face emojis, and then admitted, privately, that he had caught a wrong IFSC code on the third day because the box had made him look.</p><p>Finance's reconciliation config moved into a repository that Nitpick could read, and that a human who did not work in finance had to approve. The materiality threshold went back to five thousand rupees. Meera's replacement, a cheerful man from Pune who had once worked for a tax office, said it was the most reasonable thing he had ever seen an engineer do.</p><p>And Tanvi opened the eleven-line file, where the cursor had been waiting after the number three since September, and finally knew what went there.</p><p>It wasn't about machines, and it wasn't about four seconds. A machine had said yes because it was told to, and a person had said yes because she was busy, and both of them had left the same thing behind: a tick, and no record of anything anyone had actually looked at.</p><div class="log">3. Approval is not a feeling. Write down what you checked.<br>This applies to the reviewer, and to you.</div><p class="beat">On a Wednesday afternoon in late October, a new SDE-1 named Neha Joseph, three weeks into her first job, opened her first pull request on the platform team. It was a small change: forty lines, a fix to a retry loop, one variable called <code>amt</code>.</p><p>Nitpick reviewed it first, the way it always did, and left nine comments, the way it always did. Neha read them at her desk with her hands over her face.</p><p>Then Tanvi reviewed it.</p><p>She read every line. She ran the tests. She tried to break the retry loop and couldn't. She left two comments, one of which was about renaming <code>amt</code> to <code>amountInPaise</code>, because some things were simply true.</p><p>Then, in the box at the bottom, she wrote:</p><p><em>Looks good to me. I checked the retry limit against the bank's rate limit, the failure path when the bank times out, and whether a retry can ever pay a merchant twice. It can't. Nice work. Clean code. Keep going.</em></p><p>She read it back once. Then she clicked <em>Approve</em>, and went to the pantry to make a coffee, and this time she drank it while it was hot.</p></div><div class="fin">THE END</div></div></section>
+<section class="sec front back" id="thanks" data-title="Thank you"><div class="flow">
+<div class="titlepage">
+  <div class="tp-title" style="font-size:1.7em">Thank you for reading</div>
+  <div class="tp-sub">More stories are on the way.</div>
+  <ul class="links">
+    <li><a href="../lgtm/">Read LGTM Part 1 →</a></li><li><a href="../index.html">All WittyVibe Stories →</a></li>
+    <li><a href="../the-last-login/book.html">Read The Last Login →</a></li>
+  </ul>
+  <div class="tp-pub">WittyVibe Stories<br>story.wittyvibestudios.com</div>
+</div></div></section>
+<section class="sec back" id="backcover" data-cover="back" data-title="Back cover"><div class="flow">
+<div class="cover bc" style="background:radial-gradient(120% 70% at 20% 10%, rgba(95,185,138,.14), transparent 60%), linear-gradient(200deg, #121a16, #090c0b 70%)">
+  <div class="c-series">A WittyVibe short story · Tech thriller</div>
+  <div class="bc-quote">The machine was told not to look.<br>So was a person.</div>
+  <p class="bc-blurb">Six months after the KhataPay fraud, sixty-three lakh rupees are still missing, moved out of a Hubballi bank account at 9:51 a.m. while Rohan Bhatia sat in front of the head of security. Somebody knew when to log in. Tanvi Kulkarni, now on the platform team, starts reading again: a reconciliation spreadsheet, a forty-page report, one line of SQL, and a two-word Slack reply that nobody looked at twice.</p>
+  <div class="bc-next">More short stories<br>story.wittyvibestudios.com</div>
+  <div class="bc-foot"><div class="c-pub" style="margin:0">WittyVibe <span>Stories</span></div>
+  <div class="bc-code" aria-hidden="true"><i></i><span>STORY.WITTYVIBESTUDIOS.COM</span></div></div>
+</div></div></section>
+    </div>
+    <div class="gutter" id="gutter"></div>
+    <div class="head" id="headL"></div><div class="head" id="headR"></div>
+    <div class="foot" id="footL"></div><div class="foot" id="footR"></div>
+  </div>
+
+</main>
+
+<footer class="bottom">
+  <button class="nav" id="prevBtn" aria-label="Previous page">‹</button>
+  <input type="range" id="slider" min="1" max="1" value="1" aria-label="Position in book">
+  <span class="lbl"><label class="pgbox" title="Type a page number and press Enter">p.<input id="pgIn" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Go to page number" autocomplete="off" placeholder="–"></label><span id="pgOf"></span><span id="pgTxt"></span></span>
+  <button class="nav" id="nextBtn" aria-label="Next page">›</button>
+</footer>
+
+<div class="coach" id="coach" hidden role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+  <div class="coach-card">
+    <div class="demo" aria-hidden="true">
+      <div class="pg l"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pg r"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pg r turn2"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="finger"></div>
+    </div>
+    <h4 id="coachTitle">Read it like a book</h4>
+    <p class="touch"><b>Swipe left</b> to turn the page, <b>swipe right</b> to go back.</p>
+    <p class="touch">You can also tap the right or left edge of the page.</p>
+    <p class="mouse"><b>Press → or click the right page</b> to turn the page.</p>
+    <p class="mouse">Press ← or click the left page to go back.</p>
+    <button id="coachOk">Start reading</button>
+  </div>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="scrim" data-close></div>
+  <nav class="panel"><h3>Contents <button data-close aria-label="Close">×</button></h3><ul class="btoc" id="dtoc"></ul></nav>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const BOOK = "LGTM: The Last Arrow", KEY = "wv-lgtm-2";
+  const book = $("book"), clip = $("clip");
+  const secs = [...clip.querySelectorAll(".sec")];
+  const flows = secs.map(s => s.querySelector(".flow"));
+  flows.forEach(f => { const m = document.createElement("div"); m.className = "mk"; f.appendChild(m); });
+  const FRONT = secs.filter(s => s.classList.contains("front") && !s.classList.contains("back")).length;
+  const THEMES = ["paper", "sepia", "night"], SW = {paper:"#f4ecdc", sepia:"#e7d7b8", night:"#171a1f"};
+  const store = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })();
+  let fs = store.fs || (innerWidth < 640 ? 17 : 19);
+  let theme = THEMES.includes(store.theme) ? store.theme : "paper";
+  let bodyTotal = 1, S = 0, P = 0, spread = true, pageW = 0, pageH = 0, counts = [], starts = [], total = 1, busy = false;
+
+  function save() {
+    const frac = counts[S] ? P / counts[S] : 0;
+    try { localStorage.setItem(KEY, JSON.stringify({ s: secs[S].id, f: frac, fs, theme })); } catch (e) {}
+  }
+  const step = () => spread ? 2 : 1;
+  const isCover = i => !!secs[i].dataset.cover;          // front or back cover: one page, no margins
+  const isBack = i => secs[i].dataset.cover === "back";     // back cover sits on the left page
+  const lastStart = i => spread ? Math.floor((counts[i] - 1) / 2) * 2 : counts[i] - 1;
+
+  function layout(keepFrac) {
+    const stage = $("stage").getBoundingClientRect();
+    const m = innerWidth < 640 ? 10 : 22;
+    const availH = stage.height - 2 * m, availW = stage.width - 2 * m;
+    spread = availW >= 900 && availH >= 420;
+    pageH = Math.min(availH, 1000);
+    pageW = spread ? Math.min(pageH * 0.72, availW / 2) : Math.min(availW, 640, Math.max(pageH * 0.8, 320));
+    if (!spread && pageW > availW) pageW = availW;
+    pageW = Math.floor(pageW); pageH = Math.floor(pageH);
+    const padX = Math.round(Math.max(20, Math.min(58, pageW * 0.1)));
+    const top = Math.round(Math.max(40, pageH * 0.07)), bot = Math.round(Math.max(44, pageH * 0.075));
+    const cw = pageW - 2 * padX, ch = pageH - top - bot;
+    book.style.width = (spread ? 2 * pageW : pageW) + "px";
+    book.style.height = pageH + "px";
+    book.classList.toggle("single", !spread);
+    $("leafL").style.width = pageW + "px";
+    const r = $("leafR"); r.style.left = pageW + "px"; r.style.width = pageW + "px"; r.style.display = spread ? "" : "none";
+    $("gutter").style.left = pageW + "px";
+    document.documentElement.style.setProperty("--fs", fs + "px");
+    book.style.setProperty("--drop", Math.round(ch * 0.16) + "px");
+    for (const [h, x] of [["headL", padX], ["headR", pageW + padX]]) { const e = $(h); e.style.left = x + "px"; e.style.top = Math.round(top * 0.42) + "px"; e.style.width = cw + "px"; }
+    for (const [h, x] of [["footL", padX], ["footR", pageW + padX]]) { const e = $(h); e.style.left = x + "px"; e.style.bottom = Math.round(bot * 0.38) + "px"; e.style.width = cw + "px"; }
+    $("headL").style.textAlign = $("footL").style.textAlign = spread ? "left" : "center";
+    $("headR").style.textAlign = $("footR").style.textAlign = "right";
+    counts = flows.map((f, i) => {
+      const s = secs[i], cover = isCover(i);
+      const w = cover ? pageW : cw, h = cover ? pageH : ch, gap = cover ? 0 : 2 * padX;
+      Object.assign(f.style, { width: w + "px", height: h + "px", columnWidth: w + "px", columnGap: gap + "px",
+        left: (cover ? (spread && !isBack(i) ? pageW : 0) : padX) + "px", top: (cover ? 0 : top) + "px", transform: "none" });
+      if (cover) { f.style.columnCount = 1; return 1; }
+      s.style.display = "block";
+      const mk = f.lastElementChild;
+      const n = Math.floor((mk.getBoundingClientRect().left - f.getBoundingClientRect().left + 1) / pageW) + 1;
+      s.style.display = "";
+      return Math.max(1, n);
+    });
+    // page numbers: front matter unnumbered; body sections start on a new (left) page
+    starts = []; let n = 0;
+    counts.forEach((c, i) => { starts[i] = n; n += spread ? Math.ceil(c / 2) * 2 : c; });
+    total = n;
+    const lb = secs.findIndex(s => s.classList.contains("back")) - 1;
+    bodyTotal = starts[lb] + counts[lb] - starts[FRONT];
+    const bodyStart = starts[FRONT];
+    document.querySelectorAll("[data-pg]").forEach(e => {
+      const i = secs.findIndex(s => s.id === e.dataset.pg); e.textContent = starts[i] - bodyStart + 1;
+    });
+    $("slider").max = total;
+    if (keepFrac != null) P = Math.min(lastStart(S), Math.floor(keepFrac * counts[S]));
+    P = spread ? P - (P % 2) : P;
+    render();
+  }
+
+  function roman(n) {
+    let s = "";
+    for (const [v, r] of [[1000,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]]) while (n >= v) { s += r; n -= v; }
+    return s;
+  }
+  // front matter (after the cover) is numbered i, ii, iii...; the story from the Prologue 1, 2, 3...
+  function pageLabel(i, p) {
+    if (p >= counts[i] || isCover(i) || secs[i].classList.contains("back")) return "";
+    if (i < FRONT) return roman(starts[i] + p - starts[1] + 1);
+    return String(starts[i] + p - starts[FRONT] + 1);
+  }
+
+  function render() {
+    secs.forEach((s, i) => s.classList.toggle("on", i === S));
+    flows[S].style.transform = isCover(S) ? "none" : `translateX(${-P * pageW}px)`;
+    const cover = isCover(S) && spread;
+    book.classList.toggle("coveron", cover);
+    $("leafL").classList.toggle("void", cover && !isBack(S));
+    $("leafR").classList.toggle("void", cover && isBack(S));
+    const sec = secs[S], title = sec.dataset.title, body = S >= FRONT && !sec.classList.contains("back");
+    const blankR = spread && P + 1 >= counts[S];
+    $("headL").textContent = body ? (spread ? BOOK : title) : "";
+    $("headR").textContent = body && spread && !blankR ? title : "";
+    $("footL").textContent = pageLabel(S, P);
+    $("footR").textContent = spread && !blankR ? pageLabel(S, P + 1) : "";
+    $("where").textContent = body ? title : BOOK;
+    const g = starts[S] + P + 1;
+    $("slider").value = g;
+    const pct = Math.round((g - 1) / Math.max(1, total - 1) * 100);
+    if (document.activeElement !== $("pgIn")) $("pgIn").value = body ? pageLabel(S, P) : "";
+    $("pgIn").placeholder = body ? "–" : (pageLabel(S, P) || "–");
+    $("pgOf").textContent = ` / ${bodyTotal}`;
+    $("pgTxt").textContent = ` · ${pct}%`;
+    $("prevBtn").disabled = S === 0 && P === 0;
+    $("nextBtn").disabled = S === secs.length - 1 && P >= lastStart(S);
+    document.querySelectorAll("#dtoc a").forEach(a => a.classList.toggle("cur", a.dataset.go === sec.id));
+    if (location.hash !== "#" + sec.id) history.replaceState(null, "", "#" + sec.id);
+    save();
+  }
+
+  // a static copy of one page (section i, page p), sized pageW x pageH
+  function snapshot(i, p, el) {
+    if (i == null || p < 0 || (isCover(i) && p !== 0) || (!isCover(i) && p >= counts[i])) {
+      if (i == null || isCover(i)) el.classList.add("void");
+      return el;
+    }
+    const f = flows[i].cloneNode(true);
+    if (isCover(i)) { f.style.left = "0px"; f.style.transform = "none"; }
+    else f.style.transform = `translateX(${-p * pageW}px)`;
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "position:absolute;inset:0;overflow:hidden";
+    wrap.appendChild(f); el.appendChild(wrap);
+    const body = i >= FRONT && !secs[i].classList.contains("back");
+    if (!isCover(i) && !secs[i].classList.contains("back")) {
+      const left = p % 2 === 0;
+      const h = $(left ? "headL" : "headR").cloneNode(), ft = $(left ? "footL" : "footR").cloneNode();
+      h.removeAttribute("id"); ft.removeAttribute("id");
+      h.textContent = !body ? "" : left ? BOOK : secs[i].dataset.title;
+      ft.textContent = pageLabel(i, p);
+      if (!left) h.style.left = ft.style.left = (parseFloat(h.style.left) - pageW) + "px";
+      el.append(h, ft);
+    }
+    return el;
+  }
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animate(dir, change) {
+    if (reduce) { change(); render(); return; }
+    if (!spread) {
+      change(); render();
+      clip.classList.remove("slide", "rev"); void clip.offsetWidth;
+      clip.classList.add("slide"); if (dir < 0) clip.classList.add("rev");
+      return;
+    }
+    busy = true;
+    const oS = S, oP = P;
+    change();
+    const nS = S, nP = P;
+    // on the cover spread the left page is empty and the cover is the right page
+    // the back cover is the left page and its right page is empty
+    const L = (s, p) => isCover(s) ? (isBack(s) ? [s, 0] : [null, -1]) : [s, p];
+    const R = (s, p) => isCover(s) ? (isBack(s) ? [null, -1] : [s, 0]) : [s, p + 1];
+    const mk = (cls, left) => { const d = document.createElement("div"); d.className = cls; d.style.width = pageW + "px"; d.style.left = left + "px"; return d; };
+    const still = mk("snap", dir > 0 ? 0 : pageW);   // the old page on the far side, until the sheet lands on it
+    const sheet = mk("turn " + (dir > 0 ? "fwd" : "back"), dir > 0 ? pageW : 0);
+    const fF = document.createElement("div"); fF.className = "face f";
+    const fB = document.createElement("div"); fB.className = "face b";
+    if (dir > 0) { snapshot(...L(oS, oP), still); snapshot(...R(oS, oP), fF); snapshot(...L(nS, nP), fB); }
+    else { snapshot(...R(oS, oP), still); snapshot(...L(oS, oP), fF); snapshot(...R(nS, nP), fB); }
+    if (still.classList.contains("void")) {
+      // opening the cover: hide the new left page (and its shadow) until the cover lands on it
+      // (or, closing backwards from the back cover, the new right page)
+      const onRight = dir < 0;
+      Object.assign(still.style, { background: "var(--bg)", left: (onRight ? pageW : -90) + "px", top: "-90px", width: pageW + 90 + "px", height: pageH + 180 + "px" });
+    }
+    const shF = document.createElement("div"); shF.className = "shade"; fF.appendChild(shF);
+    const shS = document.createElement("div"); shS.className = "shade"; still.appendChild(shS);
+    sheet.append(fF, fB);
+    book.append(still, sheet);
+    render();
+    const D = 560, EZ = "cubic-bezier(.4,.05,.3,1)";
+    const a = sheet.animate([{ transform: "rotateY(0deg)" }, { transform: `rotateY(${dir > 0 ? -180 : 180}deg)` }], { duration: D, easing: EZ });
+    shF.animate([{ opacity: 0 }, { opacity: .2 }], { duration: D / 2, easing: "ease-in" });
+    shS.animate([{ opacity: 0 }, { opacity: .14 }], { duration: D, easing: EZ, fill: "forwards" });
+    a.onfinish = () => { still.remove(); sheet.remove(); busy = false; };
+  }
+
+  function next() {
+    if (busy) return;
+    if (P + step() < counts[S]) animate(1, () => { P += step(); });
+    else if (S < secs.length - 1) animate(1, () => { S++; P = 0; });
+  }
+  function prev() {
+    if (busy) return;
+    if (P > 0) animate(-1, () => { P = Math.max(0, P - step()); });
+    else if (S > 0) animate(-1, () => { S--; P = lastStart(S); });
+  }
+  function goto(id, p) {
+    const i = secs.findIndex(s => s.id === id); if (i < 0) return;
+    const dir = i > S || (i === S && (p || 0) > P) ? 1 : -1;
+    if (i === S && (p || 0) === P) return;
+    animate(dir, () => { S = i; P = p || 0; if (spread) P -= P % 2; });
+  }
+  function gotoGlobal(g) {
+    let i = secs.length - 1; while (i > 0 && starts[i] >= g) i--;
+    S = i; P = Math.min(lastStart(i), g - 1 - starts[i]); if (spread) P -= P % 2; render();
+  }
+
+  // go to a typed page number (body pages are numbered from the Prologue)
+  $("pgIn").addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const n = parseInt($("pgIn").value, 10);
+      if (n > 0) gotoGlobal(starts[FRONT] + Math.min(n, bodyTotal));
+      $("pgIn").blur(); render();
+    } else if (e.key === "Escape") { $("pgIn").blur(); render(); }
+  });
+  $("pgIn").addEventListener("focus", () => $("pgIn").select());
+  $("pgIn").addEventListener("blur", () => setTimeout(render, 0));
+
+  // inputs
+  $("nextBtn").onclick = next; $("prevBtn").onclick = prev;
+  $("slider").oninput = e => {
+    const g = +e.target.value; let i = secs.length - 1; while (i > 0 && starts[i] >= g) i--;
+    $("pgTxt").textContent = " · " + secs[i].dataset.title.split(":")[0];
+  };
+  $("slider").onchange = e => gotoGlobal(+e.target.value);
+  addEventListener("keydown", e => {
+    if (e.target.tagName === "INPUT") return;
+    if (!$("coach").hidden) { if (["Escape", "Enter", " ", "ArrowRight", "ArrowLeft"].includes(e.key)) { e.preventDefault(); window.__closeCoach(); } return; }
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); next(); }
+    else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === "Home") { e.preventDefault(); goto(secs[0].id, 0); }
+    else if (e.key === "Escape") $("drawer").classList.remove("open");
+  });
+  book.addEventListener("click", e => {
+    const a = e.target.closest("a[data-go]");
+    if (a) { e.preventDefault(); goto(a.dataset.go, 0); return; }
+    if (e.target.closest("a")) return;
+    const r = book.getBoundingClientRect();
+    (e.clientX - r.left < r.width / (spread ? 2 : 3)) ? prev() : next();
+  });
+  let tx = null, ty = 0;
+  book.addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  book.addEventListener("touchend", e => {
+    if (tx == null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); dx < 0 ? next() : prev(); }
+  });
+  const ctoc = document.querySelector("#contents .btoc");
+  if (ctoc) $("dtoc").innerHTML = ctoc.innerHTML; else $("tocBtn").style.display = "none";
+  $("tocBtn").onclick = () => $("drawer").classList.add("open");
+  $("drawer").addEventListener("click", e => {
+    const a = e.target.closest("a[data-go]");
+    if (a) { e.preventDefault(); $("drawer").classList.remove("open"); goto(a.dataset.go, 0); }
+    else if (e.target.closest("[data-close]")) $("drawer").classList.remove("open");
+  });
+  const frac = () => counts[S] ? P / counts[S] : 0;
+  $("smaller").onclick = () => { if (fs > 14) { const f = frac(); fs--; layout(f); } };
+  $("bigger").onclick = () => { if (fs < 26) { const f = frac(); fs++; layout(f); } };
+  function applyTheme() { document.body.dataset.theme = theme; $("sw").style.background = SW[theme]; }
+  $("themeBtn").onclick = () => { theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]; applyTheme(); save(); };
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => layout(frac()), 150); });
+  addEventListener("hashchange", () => { const id = location.hash.slice(1); if (id && id !== secs[S].id) goto(id, 0); });
+
+  // start
+  applyTheme();
+  const hashId = location.hash.slice(1);
+  let startFrac = null;
+  if (hashId && secs.some(s => s.id === hashId)) { S = secs.findIndex(s => s.id === hashId); if (store.s === hashId) startFrac = store.f; }
+  else if (store.s && secs.some(s => s.id === store.s)) { S = secs.findIndex(s => s.id === store.s); startFrac = store.f; }
+  const go = () => layout(startFrac);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  // page-turn guide: shown every time a book is opened
+  document.body.classList.toggle("is-touch", matchMedia("(pointer: coarse)").matches || "ontouchstart" in window);
+  const coached = false;
+  function closeCoach() {
+    const c = $("coach"); if (c.hidden) return;
+    c.classList.add("hide"); setTimeout(() => { c.hidden = true; }, 260);
+  }
+  if (!coached) {
+    const c = $("coach"); c.hidden = false;
+    $("coachOk").onclick = closeCoach;
+    c.addEventListener("click", e => { if (e.target === c) closeCoach(); });
+    $("coachOk").focus();
+  }
+  window.__closeCoach = closeCoach;
+})();
+</script>
+</body>
+</html>
